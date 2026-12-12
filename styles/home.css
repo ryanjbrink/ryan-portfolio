@@ -1147,6 +1147,43 @@ body.dark-mode .case-study-visual.cell--ford:hover {
   transform: scale(1.02);
 }
 
+/* Matching Webex caption fade so Landstar titles stay readable over the phones. */
+.case-study-visual.cell--landstar .project-caption {
+  z-index: 5;
+  padding-top: 22cqb;
+  background: linear-gradient(
+    to top,
+    var(--card-bg) 0%,
+    var(--card-bg) 18%,
+    color-mix(in srgb, var(--card-bg) 40%, transparent) 46%,
+    color-mix(in srgb, var(--card-bg) 0%, transparent) 78%
+  );
+}
+
+.case-study-visual.cell--landstar:hover .project-caption {
+  background: linear-gradient(
+    to top,
+    var(--card-bg-hover) 0%,
+    var(--card-bg-hover) 18%,
+    color-mix(in srgb, var(--card-bg-hover) 40%, transparent) 46%,
+    color-mix(in srgb, var(--card-bg-hover) 0%, transparent) 78%
+  );
+}
+
+/* Dark cards use a translucent white --card-bg; fade titles to the page surface instead. */
+body.dark-mode .case-study-visual.cell--webex .project-caption,
+body.dark-mode .case-study-visual.cell--landstar .project-caption,
+body.dark-mode .case-study-visual.cell--webex:hover .project-caption,
+body.dark-mode .case-study-visual.cell--landstar:hover .project-caption {
+  background: linear-gradient(
+    to top,
+    var(--page-bg) 0%,
+    var(--page-bg) 18%,
+    color-mix(in srgb, var(--page-bg) 72%, transparent) 46%,
+    color-mix(in srgb, var(--page-bg) 0%, transparent) 78%
+  );
+}
+
 /* ---------- Simple Variables holographic card (C) ---------- */
 
 .cell.cell--simple-vars,

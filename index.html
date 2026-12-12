@@ -22,7 +22,7 @@
   <script src="js/site-theme.js?v=2"></script>
   <link rel="stylesheet" href="styles/reset.css" />
   <link rel="stylesheet" href="styles/globals.css" />
-  <link rel="stylesheet" href="styles/home.css?v=330" />
+  <link rel="stylesheet" href="styles/home.css?v=332" />
   <link rel="stylesheet" href="styles/webex-card.css?v=24" />
   <link rel="stylesheet" href="styles/lightbulb.css?v=5" />
   <link rel="prefetch" href="landstarresearch.html" as="document" />
@@ -183,9 +183,6 @@
       <div class="home-hero-actions">
         <h1 class="home-hero-tagline">Creative solutions inside complex systems</h1>
         <div class="home-hero-ctas">
-          <a href="#work" class="home-hero-btn home-hero-btn--primary">
-            <span>Featured Work</span>
-          </a>
           <a href="current-role.html" class="home-hero-btn home-hero-btn--secondary" data-current-role>
             <span>Current Role</span>
           </a>
@@ -424,16 +421,6 @@
     }
     unlockPageScroll();
     window.addEventListener('pageshow', unlockPageScroll);
-
-    // Featured work → scroll to case studies
-    document.querySelector('a.home-hero-btn--primary[href="#work"]')?.addEventListener('click', (e) => {
-      const work = document.getElementById('work');
-      if (!work) return;
-      e.preventDefault();
-      unlockPageScroll();
-      work.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      history.replaceState(null, '', '#work');
-    });
 
     // Badge → about (canvas rays — one bitmap instead of ~200 blurred DOM layers)
     const aboutBadge = document.getElementById('about-badge');

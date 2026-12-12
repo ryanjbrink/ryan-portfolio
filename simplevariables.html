@@ -19,11 +19,13 @@
   <meta name="twitter:title" content="Variables - Ryan Brink" />
   <meta name="twitter:description" content="Simple Variables case study — design systems work by Ryan Brink." />
   <meta name="twitter:image" content="https://ryanjbrink.com/Images/og-image.jpg?v=2" />
-  <script src="js/site-theme.js"></script>
+  <script src="js/site-theme.js?v=2"></script>
   <link rel="stylesheet" href="styles/reset.css" />
   <link rel="stylesheet" href="styles/globals.css" />
   <link rel="stylesheet" href="styles/case-study.css" />
   <link rel="stylesheet" href="js/case-study-page.css?v=41" />
+  <link rel="stylesheet" href="styles/case-views.css?v=179" />
+  <link rel="stylesheet" href="styles/lightbulb.css?v=5" />
 </head>
 <body class="case-study-page">
   <article class="case-study" data-card-name="Variables" data-card-tag="inconsistency" data-card-tag-strike>
@@ -45,13 +47,15 @@
       <div class="case-study-content">
         <section class="case-section" data-media="Images/tokens1.svg" data-mobile-summary="A framework designers choose — NPS +70 → +90, developers stayed at +100.">
           <h2>The Framework</h2>
-          <p>A framework that eliminates visual inconsistency across products while remaining approachable enough that designers reach for it by choice, not obligation. Designer NPS jumped from +70 to +90. Developer NPS held at a perfect +100.</p>
+          <p>A framework that eliminates visual inconsistency across products while remaining approachable enough that designers reach for it by choice, not obligation.</p>
+          <p class="case-point case-point--stat"><span>+90</span> designer NPS, up from +70. Developers held at +100.</p>
         </section>
 
-        <section class="case-section" data-media="Images/Tokens2.svg" data-mobile-summary="Without a shared language, products quietly accumulate 30+ button variants no one can explain.">
+        <section class="case-section" data-media="Images/Tokens2.svg" data-side="right" data-mobile-summary="Without a shared language, products quietly accumulate 30+ button variants no one can explain.">
           <h2>The Cost of Visual Drift</h2>
           <p>Design teams working on large, long-running products accumulate debt quietly. A button style gets overridden here. A color outside the guide gets used there. By the time anyone notices, the codebase has 30+ button variants and no one can explain why.</p>
-          <p>Existing tools like component libraries and color styles helped at the margins, but broke down the moment a designer needed something custom — which was constantly. Without a deeper layer of structure, visual drift was inevitable. The inconsistency wasn't laziness; it was a system gap. Designers lacked a reliable, flexible shared language with developers, and the gap kept widening with every sprint.</p>
+          <p class="case-point">The inconsistency wasn't laziness; it was a system gap.</p>
+          <p>Existing tools like component libraries and color styles helped at the margins, but broke down the moment a designer needed something custom — which was constantly. Without a deeper layer of structure, visual drift was inevitable. Designers lacked a reliable, flexible shared language with developers, and the gap kept widening with every sprint.</p>
         </section>
 
         <section
@@ -62,19 +66,20 @@
         >
           <h2>Granular Control at Scale</h2>
           <p>Simple Variables introduces a two-tier token architecture — global tokens that define raw values, and alias tokens that apply meaning to them — giving designers intuitive handles like "primary background" instead of hex codes, and giving developers a clean JSON file they can implement directly.</p>
+          <p class="case-point">Intuitive handles like "primary background" instead of hex codes.</p>
           <p>In V2, surfaces, borders, and text are treated as distinct entities with their own contrast needs rather than forced into a rigid shared scale. Text hierarchy is expressed through opacity rather than separate token sets, cutting cognitive load dramatically. State changes — hover, pressed, disabled — are applied as universal layer modifiers instead of requiring designers to decode and swap entire token names.</p>
           <p>Light and dark mode logic moves to the alias level, freeing global tokens for true multi-theme support, so a team can switch brand palettes and modes independently without breaking anything.</p>
         </section>
 
-        <section class="case-section" data-media="Images/tokens4.svg" data-mobile-summary="V2 keeps the consistency, removes the friction — tokens as a design choice.">
+        <section class="case-section" data-media="Images/tokens4.svg" data-side="right" data-mobile-summary="V2 keeps the consistency, removes the friction — tokens as a design choice.">
           <h2>Design Autonomy</h2>
-          <p>The goal was a system that designers would actually adopt, not just tolerate. V1 solved the consistency problem but created a new one: complexity. V2 keeps everything V1 got right and removes the friction that was slowing designers down — enabling them to use the right tokens as a design choice, not the other way around.</p>
+          <p>The goal was a system that designers would actually adopt, not just tolerate. V1 solved the consistency problem but created a new one: complexity.</p>
+          <p class="case-point">V2 keeps everything V1 got right and removes the friction that was slowing designers down — enabling them to use the right tokens as a design choice, not the other way around.</p>
         </section>
       </div>
     </main>
   </article>
-  <div id="case-study-root"></div>
-  <script src="js/case-study-page.js?v=41" defer></script>
+  <script src="js/case-views.js?v=75" defer></script>
   <script src="js/analytics-config.js"></script>
   <script src="js/site-analytics.js"></script>
   <script src="js/stats-gate.js"></script>

@@ -1,0 +1,418 @@
+.review-screen {
+  position: relative;
+  background: var(--ls-blue);
+  overflow: hidden;
+}
+
+.review-underlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  /* --swipe-t: 0→1 darkens blue → blue-deep during swipe */
+  background: color-mix(
+    in srgb,
+    var(--ls-blue-deep) calc(var(--swipe-t, 0) * 100%),
+    var(--ls-blue)
+  );
+  z-index: 0;
+  transition: background-color 80ms linear;
+}
+
+.swipe-prompt {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  /* Tighter strip so the truck/trailer get more vertical room */
+  min-height: calc(132px + var(--safe-bottom));
+  /* Invisible hit padding above the blue band */
+  padding: 16px 16px var(--home-pad);
+  color: #fff;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+  outline: none;
+  position: relative;
+}
+
+.swipe-prompt::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -28px;
+  height: 28px;
+}
+
+.swipe-prompt:active {
+  cursor: grabbing;
+}
+
+.swipe-prompt.is-idle .swipe-chevron {
+  animation: chevron-bob 1.6s ease-in-out infinite;
+}
+
+.swipe-chevron {
+  display: grid;
+  place-items: center;
+  color: #fff;
+  margin-top: 0;
+}
+
+@keyframes chevron-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.swipe-label {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 20px;
+  letter-spacing: -0.01em;
+  color: #fff;
+}
+
+/* White sheet — leaves swipe strip + home-indicator space below */
+.review-sheet {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: calc(132px + var(--safe-bottom));
+  display: flex;
+  flex-direction: column;
+  background: var(--ls-card);
+  border-radius: 0 0 18px 18px;
+  box-shadow: 0 8px 28px rgba(0, 38, 64, 0.28);
+  z-index: 2;
+  overflow: hidden;
+  will-change: transform;
+}
+
+.review-sheet.is-exiting {
+  pointer-events: none;
+}
+
+.review-sheet .nav-bar {
+  border-bottom: 1px solid var(--ls-line);
+  flex-shrink: 0;
+  position: relative;
+  z-index: 4;
+}
+
+.review-sheet-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--ls-card);
+  position: relative;
+}
+
+
+.review-card {
+  margin: 12px 16px 0;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--ls-card);
+  box-shadow: 0 4px 18px rgba(35, 36, 38, 0.12);
+  position: relative;
+  z-index: 4;
+  flex-shrink: 0;
+}
+
+.review-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.review-card-top h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 24px;
+  color: var(--ls-text-secondary);
+}
+
+.edit-btn {
+  color: var(--ls-blue);
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  margin: -6px -6px 0 0;
+}
+
+.edit-btn:disabled,
+.nav-back:disabled {
+  opacity: 0.4;
+}
+
+.review-card .entry-sub {
+  margin: 2px 0 10px;
+  font-size: 13px;
+  color: var(--ls-text-muted);
+}
+
+.review-trailer {
+  margin: 0 0 10px;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 34px;
+  color: var(--ls-blue);
+  letter-spacing: 0.12em;
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+}
+
+/* Shared drop chip — same icon lane as .review-when */
+.review-card .drop-banner {
+  margin: 0 0 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  max-width: 100%;
+  padding: 4px 8px;
+  border-radius: 8px;
+  background: var(--ls-blue-banner);
+  color: var(--ls-blue-deep);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 20px;
+}
+
+.review-card .drop-banner-icon {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  padding: 6px 5px;
+  box-sizing: border-box;
+  color: var(--ls-blue);
+}
+
+/* Match drop-banner lanes: 8px inset + 24px icon slot + 8px gap + text */
+.review-when {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-left: 8px;
+  font-size: 14px;
+  color: var(--ls-text-muted);
+  font-weight: 500;
+  min-height: 24px;
+}
+
+.review-when-icon {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  color: var(--ls-text-muted);
+}
+
+.review-when-icon svg {
+  display: block;
+}
+
+.review-art {
+  flex: 1;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  /* Tuck trailer under card so top hits the card edge */
+  margin-top: -52px;
+  padding: 0 16px 0;
+  min-height: 0;
+  position: relative;
+  z-index: 1;
+}
+
+/*
+ * Paper fade: white at top → clear below.
+ * Keep the fade short so more of the blue trailer stays visible.
+ */
+.review-fade {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 88px;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    var(--ls-card) 0%,
+    var(--ls-card) 48%,
+    color-mix(in srgb, var(--ls-card) 40%, transparent) 72%,
+    transparent 100%
+  );
+}
+
+.review-truck {
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  position: relative;
+  z-index: 1;
+}
+
+.truck-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+
+.truck-trailer {
+  /*
+   * Top under the card; bottom ends at the hooked hitch.
+   * bottom = cabPad + cabTravel + cabHeight - hitchOverlap
+   */
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: var(--cab-w, 100px);
+  margin-left: calc(var(--cab-w, 100px) / -2);
+  bottom: calc(
+    var(--cab-pad, 28px) + var(--cab-travel, 72px) + var(--cab-h, 193px) -
+      var(--hitch-overlap, 52px)
+  );
+  z-index: 1;
+  filter: drop-shadow(0 2px 6px rgba(3, 82, 155, 0.18));
+}
+
+.truck-cab {
+  /* Rests above the sheet edge, then rides up into the hitch */
+  position: absolute;
+  left: 50%;
+  width: var(--cab-w, 100px);
+  margin-left: calc(var(--cab-w, 100px) / -2);
+  height: var(--cab-h, 193px);
+  bottom: var(--cab-pad, 28px);
+  z-index: 0;
+  will-change: bottom;
+  filter: drop-shadow(0 6px 10px rgba(15, 30, 48, 0.22));
+}
+
+.truck-stage.is-snapping .truck-cab {
+  filter: drop-shadow(0 8px 14px rgba(15, 30, 48, 0.28));
+}
+
+/* In-place success */
+.success-reveal {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  color: #fff;
+  background: var(--ls-blue-deep);
+  animation: success-in 360ms cubic-bezier(0.2, 0.9, 0.3, 1.15);
+}
+
+.success-nav {
+  display: flex;
+  align-items: center;
+  min-height: calc(44px + var(--safe-top));
+  padding: var(--safe-top) 16px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+  /* Extends under Dynamic Island with solid fill */
+  box-sizing: border-box;
+}
+
+.success-nav h1 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+  color: #fff;
+  text-align: left;
+}
+
+.success-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 28px;
+  text-align: center;
+  gap: 22px;
+}
+
+.success-copy {
+  margin: 0;
+  max-width: 300px;
+  font-size: 16px;
+  line-height: 1.45;
+  font-weight: 500;
+  color: #fff;
+}
+
+.success-footer {
+  padding: 16px 20px max(24px, var(--home-pad));
+}
+
+.success-done {
+  width: 100%;
+  min-height: 52px;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ls-blue-deep);
+  font-size: 17px;
+  font-weight: 700;
+}
+
+html.dark .success-done {
+  background: var(--ls-card);
+  color: var(--ls-blue);
+}
+
+.success-done:active {
+  transform: scale(0.985);
+}
+
+.success-check {
+  animation: pop-in 360ms cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}
+
+@keyframes success-in {
+  from {
+    opacity: 0.6;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (max-height: 700px) {
+  .review-art {
+    margin-top: -44px;
+  }
+
+  .review-fade {
+    height: 72px;
+  }
+}

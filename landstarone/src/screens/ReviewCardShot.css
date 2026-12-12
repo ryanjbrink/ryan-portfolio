@@ -1,0 +1,92 @@
+/* One surface: the card IS the frame — no gray plate behind it */
+.shot-stage--card {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--ls-card);
+  border-radius: 12px;
+}
+
+.review-card-shot {
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  padding: 0;
+  background: var(--ls-card);
+}
+
+.review-card-shot .review-card {
+  margin: 0 !important;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  box-sizing: border-box;
+  /* Equal inset on all sides */
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 0;
+  background: var(--ls-card);
+  border-radius: 12px;
+  /* Outer iframe carries the drop shadow */
+  box-shadow: none !important;
+  overflow: visible;
+}
+
+/* Keep the edit affordance inside the padding box */
+.review-card-shot .edit-btn {
+  pointer-events: none;
+  margin: 0;
+  width: 24px;
+  height: 24px;
+}
+
+/* Title + freight bill as one tight group */
+.review-card-shot .review-card-top {
+  align-items: center;
+}
+
+.review-card-shot .review-card-top h2 {
+  line-height: 22px;
+}
+
+.review-card-shot .entry-sub {
+  margin: 0 0 12px;
+  line-height: 16px;
+}
+
+.review-card-shot .review-trailer {
+  margin: 0 0 12px;
+}
+
+.review-card-shot .drop-banner {
+  margin: 0 0 12px;
+}
+
+/*
+ * Grayscale the card, then restore color only on the drop callout
+ * (background, icon, and text).
+ */
+.review-card-shot .review-card-top h2,
+.review-card-shot .edit-btn,
+.review-card-shot .entry-sub,
+.review-card-shot .review-trailer,
+.review-card-shot .review-when,
+.review-card-shot .review-when-icon {
+  color: var(--ls-text-muted);
+}
+
+.review-card-shot .review-trailer {
+  color: var(--ls-text-secondary);
+}
+
+.review-card-shot .drop-banner {
+  background: var(--ls-blue-banner);
+  color: var(--ls-blue-deep);
+}
+
+.review-card-shot .drop-banner-icon {
+  color: var(--ls-blue);
+}

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Webex alert</title>
+  <link rel="stylesheet" href="../styles/webex-card.css?v=24" />
+  <style>
+    html, body { height: 100%; }
+  </style>
+</head>
+<body class="wx wx-stage-page">
+  <div class="wx-pad" id="stage"></div>
+  <script>
+    const params = new URLSearchParams(location.search);
+    const beat = params.get("beat") || "channel";
+    const theme = params.get("theme") === "light" ? "light" : "dark";
+    document.documentElement.dataset.theme = theme;
+    /* hierarchy / decisions / wording: no thread plate behind the card */
+    if (beat === "hierarchy" || beat === "decisions" || beat === "wording") {
+      document.documentElement.classList.add("wx-card-frame");
+    }
+
+    const newCard = `
+      <article class="card">
+        <div class="banner stage-D">
+          <div>
+            <div class="banner-title">NEW PATIENT</div>
+            <div class="banner-sub">Admit 9/3 06:11 PM (7 days)</div>
+          </div>
+          <div class="banner-badges"><span class="stage-pip pip-D">D</span></div>
+        </div>
+        <div class="card-body">
+          <div class="pname">CAG,ZEL · 91</div>
+          <div class="punit">MedCity Denton · G.3E – G.114</div>
+        </div>
+      </article>`;
+
+    const detCard = (body) => `
+      <article class="card">
+        <div class="banner stage-E">
+          <div>
+            <div class="banner-title">DETERIORATING</div>
+            <div class="banner-sub">Admit 9/10 08:15 PM (1 day)</div>
+          </div>
+          <div class="banner-badges">
+            <span class="stage-pip pip-D">D</span>
+            <span class="stage-arrow">→</span>
+            <span class="stage-pip pip-E">E</span>
+          </div>
+        </div>
+        ${body || ""}
+      </article>`;
+
+    const detIdentity = `<div class="card-body">
+      <div class="pname">LEE,TOMAS · 54</div>
+      <div class="punit">MedCity Denton · G.2N – G.031</div>
+    </div>`;
+
+    const scenes = {
+      channel: `
+        <div class="msg">
+          <span class="avatar" style="background:#1f9d6a">GS</span>
+          <div>
+            <div class="msg-meta"><span class="who">Gus Matias Dos Santos</span><span class="when">9:02 AM</span></div>
+            <div class="msg-text">Morning team — anything new overnight on the G.3N patients?</div>
+          </div>
+        </div>
+        <div class="msg">
+          <span class="avatar" style="background:#1f7ae0">CH</span>
+          <div>
+            <div class="msg-meta"><span class="who">CHASE</span><span class="bot-tag">BOT</span><span class="when">9:07 AM</span></div>
+            ${newCard}
+          </div>
+        </div>
+        <div class="msg">
+          <span class="avatar" style="background:#1f7ae0">CH</span>
+          <div>
+            <div class="msg-meta"><span class="who">CHASE</span><span class="bot-tag">BOT</span></div>
+            ${detCard(detIdentity)}
+          </div>
+        </div>`,
+      compare: `
+        <div class="wx-stack">
+          ${newCard}
+          ${detCard(detIdentity)}
+        </div>`,
+      hierarchy: `
+        <article class="card">
+          <div class="banner stage-E">
+            <div>
+              <div class="banner-title">DETERIORATING</div>
+              <div class="banner-sub">Admit 9/10 08:15 PM (1 day)</div>
+            </div>
+            <div class="banner-badges">
+              <span class="stage-pip pip-D">D</span>
+              <span class="stage-arrow">→</span>
+              <span class="stage-pip pip-E">E</span>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="ident">
+              <div>
+                <div class="pname">LEE,TOMAS · 54</div>
+                <div class="punit">MedCity Denton · G.2N – G.031</div>
+              </div>
+              <span class="linkish">Open Chase ↗</span>
+            </div>
+            <dl class="kv">
+              <dt>MRN</dt><dd>G00124010877</dd>
+              <dt>Code Status</dt><dd>Full Code</dd>
+              <dt>Attending</dt><dd>Dr. Ana Ruiz</dd>
+              <dt>Chief Complaint</dt><dd>Cardiomyopathy</dd>
+            </dl>
+            <div class="kicker">CONTRIBUTING FACTORS</div>
+            <div class="factor"><span class="lbl">Lactate</span><b>2.2</b><time>9/11 05:30 AM</time></div>
+            <div class="factor"><span class="lbl">MAP</span><b>70</b><time>9/11 06:00 AM</time></div>
+            <div class="factor"><span class="lbl">PH</span><b>7.31</b><time>9/11 05:30 AM</time></div>
+            <div class="actions">
+              <span class="btn">Not Applicable</span>
+              <span class="btn btn-primary">Acknowledge &amp; Assess</span>
+            </div>
+            <p class="hint">Acknowledging tells the team you own this alert and opens the bedside assessment.</p>
+            <div class="history-bar"><span>ALERT HISTORY (2)</span><span class="linkish">Show</span></div>
+          </div>
+        </article>`,
+      decisions: `
+        <div class="wx-stack">
+          ${newCard}
+          <article class="card">
+            <div class="banner stage-E">
+              <div>
+                <div class="banner-title">DETERIORATING</div>
+                <div class="banner-sub">Admit 9/10 08:15 PM (1 day)</div>
+              </div>
+              <div class="banner-badges">
+                <span class="stage-pip pip-D">D</span>
+                <span class="stage-arrow">→</span>
+                <span class="stage-pip pip-E">E</span>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="actions" style="margin-top:0">
+                <span class="btn">Not Applicable</span>
+                <span class="btn btn-primary">Acknowledge &amp; Assess</span>
+              </div>
+              <div class="history-bar"><span>ALERT HISTORY (2)</span><span class="linkish">Show</span></div>
+            </div>
+          </article>
+        </div>`,
+      wording: `
+        <article class="card">
+          <div class="card-body">
+            <div class="kicker" style="margin-top:0;padding-top:0;border-top:0">SUBMITTED RESPONSES</div>
+            <dl class="kv">
+              <dt>CSMODE</dt><dd>Positive</dd>
+              <dt>Physician engaged</dt><dd>No</dd>
+              <dt>Notes</dt><dd>Test</dd>
+            </dl>
+            <div class="history-bar"><span>ALERT HISTORY (1)</span><span class="linkish">Show</span></div>
+          </div>
+        </article>`
+    };
+
+    document.getElementById("stage").innerHTML = scenes[beat] || scenes.channel;
+  </script>
+</body>
+</html>

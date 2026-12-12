@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Webex simulation</title>
+<!--
+  One shot of the real Webex simulation (webex/tool, copied verbatim).
+  The tool is driven only through its own buttons, then framed:
+  ?shot=context shows the whole tool; any other shot zooms to one feature and dims the rest.
+  ?fade=bottom|top|sink|picker — soft crop (sink/picker deferred to outer case-views masks)
+  ?theme=light|dark
+-->
+<style>
+  :root { --page: #f3f3f0; }
+  html.dark { --page: #0f0f0f; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: var(--page); }
+  /*
+   * Focused cards: fill with page color (same as site --bg), not thread gray and
+   * not “transparent” (iframe layers can still silhouette). No radius on the
+   * embed chrome — only the alert card rounds.
+   */
+  html.card-frame,
+  html.card-frame body,
+  html.card-frame .stage {
+    background: var(--page) !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    outline: none !important;
+  }
+  body { position: relative; }
+  .stage {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1440px;
+    height: 900px;
+    transform-origin: 0 0;
+    opacity: 0;
+    transition: opacity 0.4s ease-out;
+    background: var(--page);
+  }
+  .stage.is-ready { opacity: 1; }
+  .stage iframe { display: block; width: 1440px; height: 900px; border: 0; pointer-events: none; background: transparent; }
+  /* Soft crop at the edge of the shot frame — sits above the tool stage. */
+  body.fade-bottom::after,
+  body.fade-top::after,
+  body.fade-sink::after,
+  body.fade-picker::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 32%;
+    z-index: 2;
+    pointer-events: none;
+  }
+  body.fade-bottom::after {
+    bottom: 0;
+    background: linear-gradient(
+      to bottom,
+      transparent 0%,
+      color-mix(in srgb, var(--page) 40%, transparent) 40%,
+      color-mix(in srgb, var(--page) 80%, transparent) 72%,
+      var(--page) 100%
+    );
+  }
+  /* Sink/picker fades are painted on the outer figure (case-views) to page bg. */
+  body.fade-sink::after,
+  body.fade-picker::after {
+    display: none;
+  }
+  body.fade-top::after {
+    top: 0;
+    background: linear-gradient(
+      to top,
+      transparent 0%,
+      color-mix(in srgb, var(--page) 40%, transparent) 40%,
+      color-mix(in srgb, var(--page) 80%, transparent) 72%,
+      var(--page) 100%
+    );
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .stage { transition: none; }
+  }
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+  <iframe id="tool" src="tool/index.html?v=5" tabindex="-1" aria-hidden="true" title="Webex simulation"></iframe>
+</div>
+<script>
+(function () {
+  const params = new URLSearchParams(location.search);
+  const shot = params.get("shot") || "context";
+  const theme = params.get("theme") === "dark" ? "dark" : "light";
+  const page = theme === "dark" ? "#0f0f0f" : "#f3f3f0";
+  const align = ["left", "right"].includes(params.get("align")) ? params.get("align") : null;
+  const fade = ["bottom", "top", "sink", "picker"].includes(params.get("fade")) ? params.get("fade") : "";
+  const W = 1440;
+  // CAG,ZEL's factor list is taller than the three-lab card.
+  const H = shot === "decisions" ? 1200 : shot === "hierarchy" ? 980 : 900;
+  // Tall, narrow features read better cropped from the top than shrunk to fit.
+  const cropTop = shot === "compare";
+  const cardFrame = shot === "hierarchy" || shot === "decisions" || shot === "wording";
+  document.documentElement.classList.toggle("dark", theme === "dark");
+  document.documentElement.classList.toggle("card-frame", cardFrame);
+  document.body.classList.toggle("fade-bottom", fade === "bottom");
+  document.body.classList.toggle("fade-top", fade === "top");
+  document.body.classList.toggle("fade-sink", fade === "sink");
+  document.body.classList.toggle("fade-picker", fade === "picker");
+
+  const stage = document.getElementById("stage");
+  const tool = document.getElementById("tool");
+  stage.style.height = tool.style.height = H + "px";
+  let doc = null;
+  let focus = null;
+
+  const $ = (sel) => doc.querySelector(sel);
+  const press = (sel) => {
+    const el = $(sel);
+    if (el) el.click();
+    return el;
+  };
+  function choose(id, value) {
+    press(`[data-select-toggle="${id}"]`);
+    press(`[data-select="${id}"][data-value="${value}"]`);
+  }
+  function lastCard() {
+    const cards = doc.querySelectorAll(".card");
+    return cards[cards.length - 1];
+  }
+  function cardId(card) {
+    return card.id.replace(/^card-/, "");
+  }
+
+  // Same steps a reviewer takes in the simulation panel.
+  function setup() {
+    choose("patient", "cagzel");
+    choose("stage", "D");
+    press('[data-action="send-new"]');
+    choose("patient", "leetomas");
+    choose("stage", "C");
+    press('[data-action="send-new"]');
+    choose("detTo", "E");
+    press('[data-action="send-det"]');
+  }
+
+  const shots = {
+    context: () => null,
+    channel: () => {
+      // A stage A card, so this shot isn't another gold C or red E.
+      choose("patient", "cagzel");
+      choose("stage", "A");
+      press('[data-action="send-new"]');
+      return doc.getElementById("thread");
+    },
+    compare: () => doc.getElementById("panel"),
+    hierarchy: () => {
+      choose("patient", "cagzel");
+      choose("stage", "C");
+      press('[data-action="send-new"]');
+      choose("detTo", "E");
+      press('[data-action="send-det"]');
+      const card = [...doc.querySelectorAll("article.card")].reverse().find((item) => {
+        const name = item.querySelector(".pname");
+        const title = item.querySelector(".banner-title");
+        return name && name.textContent.includes("CAG,ZEL") && title && title.textContent.trim() === "DETERIORATING";
+      });
+      if (!card) return lastCard();
+      const style = doc.createElement("style");
+      style.textContent = `
+        .titlebar, #rail, #spaces, #panel, #composer-wrap, #thread-head { display: none !important; }
+        #workspace { grid-template-columns: minmax(0, 1fr) !important; }
+        /* Match portfolio page — never thread gray / transparent iframe silhouette */
+        body, .app, #workspace, #thread, #messages { background: ${page} !important; border: 0 !important; box-shadow: none !important; }
+        .app, #workspace, #thread, #messages { height: auto !important; overflow: visible !important; }
+        #messages > .msg { display: none !important; }
+        #messages > .msg.shot-one {
+          display: block !important;
+          position: relative !important;
+          width: fit-content !important;
+          max-width: fit-content !important;
+          margin: 0 !important;
+          /* 78px callout gutter + small side/bottom inset so marks aren’t iframe-clipped */
+          padding: 8px 12px 8px 86px !important;
+          box-sizing: border-box !important;
+          background: transparent !important;
+          border: 0 !important;
+          box-shadow: none !important;
+          outline: none !important;
+          overflow: visible !important;
+        }
+        #messages > .msg.shot-one .avatar,
+        #messages > .msg.shot-one .msg-meta { display: none !important; }
+        #messages > .msg.shot-one .card {
+          width: 432px !important;
+          max-width: 432px !important;
+          border: 0 !important;
+          outline: none !important;
+          box-shadow: none !important;
+        }
+        #messages > .msg.shot-one .kicker {
+          border-top: 0 !important;
+        }
+        #messages > .msg.shot-one .actions,
+        #messages > .msg.shot-one .btn {
+          box-shadow: none !important;
+        }
+        #messages > .msg.shot-one .history-bar {
+          background: transparent !important;
+          border: 0 !important;
+          box-shadow: none !important;
+        }
+        html[data-theme="light"] .factor b.med { color: #a9181d; }
+        .q-diagram { position: absolute; inset: 0; pointer-events: none; }
+        .q-line {
+          position: absolute;
+          height: 1px;
+          background: #121212;
+          opacity: 0.4;
+        }
+        html[data-theme="dark"] .q-line { background: #f4f4f4; }
+        .q-mark {
+          position: absolute;
+          left: 0;
+          width: 26px;
+          height: 26px;
+          border-radius: 50%;
+          display: grid;
+          place-items: center;
+          font-family: ui-monospace, "SF Mono", Menlo, monospace;
+          font-size: 13px;
+          font-weight: 600;
+          line-height: 1;
+          background: #121212;
+          color: #fff;
+        }
+        html[data-theme="dark"] .q-mark { background: #f4f4f4; color: #121212; }
+      `;
+      doc.head.append(style);
+      const host = card.closest(".msg");
+      host.classList.add("shot-one");
+      const diagram = doc.createElement("div");
+      diagram.className = "q-diagram";
+      host.append(diagram);
+      const base = host.getBoundingClientRect();
+      const cardLeft = card.getBoundingClientRect().left - base.left;
+      const med = [...card.querySelectorAll(".factor")].find((row) => row.querySelector("b.med"));
+      [card.querySelector(".banner"), card.querySelector(".ident"), med, card.querySelector(".history-bar")].forEach((el, i) => {
+        const r = el.getBoundingClientRect();
+        const mid = r.top - base.top + r.height / 2;
+        const mark = doc.createElement("span");
+        mark.className = "q-mark";
+        mark.textContent = String(i + 1);
+        mark.style.top = (mid - 13) + "px";
+        const line = doc.createElement("span");
+        line.className = "q-line";
+        line.style.top = mid + "px";
+        line.style.left = "30px";
+        line.style.width = Math.max(0, cardLeft - 34) + "px";
+        diagram.append(mark, line);
+      });
+      return host;
+    },
+    decisions: () => {
+      // CAG,ZEL carries the full factor list, including the medication in red.
+      choose("patient", "cagzel");
+      choose("stage", "C");
+      press('[data-action="send-new"]');
+      choose("detTo", "E");
+      press('[data-action="send-det"]');
+      const cards = [...doc.querySelectorAll("article.card")].filter((card) => {
+        const name = card.querySelector(".pname");
+        return name && name.textContent.includes("CAG,ZEL");
+      });
+      const title = (card) => (card.querySelector(".banner-title") || {}).textContent || "";
+      const fresh = cards.filter((card) => title(card).trim() === "NEW PATIENT").pop();
+      const det = cards.filter((card) => title(card).trim() === "DETERIORATING").pop();
+      if (!fresh || !det) return lastCard();
+      const style = doc.createElement("style");
+      style.textContent = `
+        .titlebar, #rail, #spaces, #panel, #composer-wrap, #thread-head, .avatar, .msg-meta { display: none !important; }
+        #workspace { grid-template-columns: minmax(0, 1fr) !important; }
+        body, .app, #workspace, #thread, #messages { height: auto !important; overflow: visible !important; background: ${page} !important; border: 0 !important; box-shadow: none !important; }
+        #messages {
+          display: flex !important;
+          flex-direction: column !important;
+          align-items: flex-start !important;
+          gap: 0 !important;
+          width: max-content !important;
+          margin: 0 !important;
+          /* Side pad so scale(1.05) on the front card stays inside the tool iframe
+             (negative overflow is clipped and looked like a shaved left edge). */
+          padding: 10px 18px !important;
+          box-sizing: border-box !important;
+          overflow: visible !important;
+        }
+        #messages > .msg { display: none !important; }
+        #messages > .msg.shot-pair {
+          display: block !important;
+          position: relative;
+          width: 432px;
+          margin: 0 !important;
+          background: transparent !important;
+          border: 0 !important;
+          box-shadow: none !important;
+          overflow: visible !important;
+        }
+        #messages > .msg.shot-pair .card {
+          width: 432px;
+          border: 0 !important;
+          outline: none !important;
+          box-shadow: none !important;
+        }
+        #messages > .msg.shot-pair .kicker { border-top: 0 !important; }
+        #messages > .msg.shot-pair .actions,
+        #messages > .msg.shot-pair .btn { box-shadow: none !important; }
+        #messages > .msg.shot-pair .history-bar {
+          background: transparent !important;
+          border: 0 !important;
+          box-shadow: none !important;
+        }
+        #messages > .msg.shot-back { z-index: 1; }
+        #messages > .msg.shot-front {
+          z-index: 2;
+          margin-top: var(--stack-overlap) !important;
+          transform: scale(1.05);
+          transform-origin: 50% 0;
+        }
+        html[data-theme="light"] .factor b.med { color: #a9181d; }
+      `;
+      doc.head.append(style);
+      const back = fresh.closest(".msg");
+      const front = det.closest(".msg");
+      back.classList.add("shot-pair", "shot-back");
+      front.classList.add("shot-pair", "shot-front");
+      const banner = fresh.querySelector(".banner").getBoundingClientRect().height;
+      const backH = fresh.getBoundingClientRect().height;
+      // Leave the gold banner and a strip of the white card face showing above the front card.
+      const reveal = 48;
+      front.style.setProperty("--stack-overlap", -Math.round(backH - banner - reveal) + "px");
+      return doc.getElementById("messages");
+    },
+    wording: () => {
+      const id = cardId(lastCard());
+      press(`.card [data-action="ack"][data-id="${id}"]`);
+      press(`input[data-draft="csmode"][data-alert="${id}"][value="Positive"]`);
+      press(`input[data-draft="physician"][data-alert="${id}"][value="Yes"]`);
+      press(`.card [data-action="share"][data-id="${id}"]`);
+      const card = lastCard();
+      const style = doc.createElement("style");
+      style.textContent = `
+        .titlebar, #rail, #spaces, #panel, #composer-wrap, #thread-head, .avatar, .msg-meta { display: none !important; }
+        #workspace { grid-template-columns: minmax(0, 1fr) !important; }
+        body, .app, #workspace, #thread, #messages { height: auto !important; overflow: visible !important; background: ${page} !important; border: 0 !important; box-shadow: none !important; }
+        #messages {
+          margin: 0 !important;
+          padding: 10px 14px !important;
+          box-sizing: border-box !important;
+          width: max-content !important;
+          overflow: visible !important;
+        }
+        #messages > .msg { display: none !important; }
+        #messages > .msg.shot-word {
+          display: block !important;
+          width: max-content !important;
+          margin: 0 !important;
+          background: transparent !important;
+          border: 0 !important;
+          box-shadow: none !important;
+          overflow: visible !important;
+        }
+        #messages > .msg.shot-word .card {
+          border: 0 !important;
+          outline: none !important;
+          box-shadow: none !important;
+        }
+        #messages > .msg.shot-word .kicker { border-top: 0 !important; }
+        #messages > .msg.shot-word .btn { box-shadow: none !important; }
+        #messages > .msg.shot-word .history-bar {
+          background: transparent !important;
+          border: 0 !important;
+          box-shadow: none !important;
+        }
+      `;
+      doc.head.append(style);
+      const host = card.closest(".msg");
+      if (host) host.classList.add("shot-word");
+      return card;
+    },
+  };
+
+  function frame() {
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    let scale;
+    let x;
+    let y;
+    if (!focus) {
+      scale = Math.min(vw / W, vh / H);
+      x = (vw - W * scale) / 2;
+      y = (vh - H * scale) / 2;
+      stage.style.transform = `translate(${x}px, ${y}px) scale(${scale})`;
+      stage.style.webkitMaskImage = "none";
+      stage.style.maskImage = "none";
+      stage.style.webkitMaskComposite = "source-over";
+      stage.style.maskComposite = "add";
+      return;
+    }
+    stage.style.transform = "none";
+    let r = focus.getBoundingClientRect();
+    if (shot === "hierarchy") {
+      // Fit the plate to callouts + card only (ignore any leftover msg chrome width).
+      const card = focus.querySelector("article.card");
+      if (card) {
+        const cr = card.getBoundingClientRect();
+        const host = focus.getBoundingClientRect();
+        const left = Math.min(host.left, cr.left - 86);
+        const right = Math.max(host.right, cr.right);
+        const top = Math.min(host.top, cr.top);
+        const bottom = Math.max(host.bottom, cr.bottom);
+        r = { left, top, width: right - left, height: bottom - top };
+      }
+    }
+    if (shot === "decisions") {
+      const cards = [...doc.querySelectorAll(".shot-pair .card")];
+      if (cards.length) {
+        const rects = cards.map((card) => card.getBoundingClientRect());
+        // Union card bounds (includes scale) with the padded messages box.
+        const messages = doc.getElementById("messages");
+        const mr = messages ? messages.getBoundingClientRect() : null;
+        const left = Math.min(...rects.map((box) => box.left), mr ? mr.left : Infinity);
+        const top = Math.min(...rects.map((box) => box.top), mr ? mr.top : Infinity);
+        const right = Math.max(...rects.map((box) => box.right), mr ? mr.right : -Infinity);
+        const bottom = Math.max(...rects.map((box) => box.bottom), mr ? mr.bottom : -Infinity);
+        r = { left, top, width: right - left, height: bottom - top };
+      }
+    }
+    /*
+     * Focused cards (hierarchy / decisions / wording): no outer plate shadow.
+     * Keep a small gutter — iframes clip at the edge, and flush framing shaved
+     * left card chrome / callouts after the plate silhouette was removed.
+     */
+    const plate = shot === "hierarchy" || shot === "decisions" || shot === "wording";
+    if (plate) {
+      const side = vw >= 700 ? align : null;
+      const inset = 14;
+      scale = Math.min(vw / (r.width + inset * 2), vh / (r.height + inset * 2));
+      const cy = r.top + r.height / 2;
+      if (side === "right") x = vw - inset - r.right * scale;
+      else if (side === "left") x = inset - r.left * scale;
+      else x = (vw - r.width * scale) / 2 - r.left * scale;
+      y = vh / 2 - cy * scale;
+      stage.style.transform = `translate(${x}px, ${y}px) scale(${scale})`;
+      stage.style.webkitMaskImage = "none";
+      stage.style.maskImage = "none";
+      return;
+    }
+    // Portrait frames (phone-width article). Fit the feature instead of cropping it.
+    if (vh > vw) {
+      scale = Math.min((vw * 0.92) / r.width, (vh * 0.9) / r.height, 1.3);
+      const cx = r.left + r.width / 2;
+      const cy = r.top + r.height / 2;
+      x = vw / 2 - cx * scale;
+      y = vh / 2 - cy * scale;
+      stage.style.transform = `translate(${x}px, ${y}px) scale(${scale})`;
+      stage.style.webkitMaskImage = "none";
+      stage.style.maskImage = "none";
+      return;
+    }
+    // Text is laid over the other half of the shot on wide screens.
+    const side = vw >= 700 ? align : null;
+    const room = side ? 0.44 : 0.84;
+    const targetX = side === "right" ? vw * 0.74 : side === "left" ? vw * 0.26 : vw / 2;
+    scale = Math.min((vw * room) / r.width, (vh * 0.86) / r.height, 1.3);
+    const cx = r.left + r.width / 2;
+    let cy = r.top + r.height / 2;
+    if (cropTop) {
+      scale = Math.min((vw * room) / r.width, (vh * 1.4) / r.height, 1.3);
+      cy = r.top + (vh * 0.44) / scale;
+    }
+    x = targetX - cx * scale;
+    y = vh / 2 - cy * scale;
+    stage.style.transform = `translate(${x}px, ${y}px) scale(${scale})`;
+    stage.style.webkitMaskImage = "none";
+    stage.style.maskImage = "none";
+  }
+
+  // The channel quote is about a clear alert getting lost in the stream, so the thread scrolls through the alerts already posted.
+  function playChannelScroll() {
+    const list = doc.getElementById("messages");
+    if (!list) return;
+    const distance = () => Math.max(0, list.scrollHeight - list.clientHeight);
+    if (distance() < 24) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      list.scrollTop = distance();
+      return;
+    }
+    const down = 9000;
+    const hold = 1800;
+    const up = 8000;
+    const cycle = down + hold + up + hold;
+    const ease = (t) => (t < 0.5 ? 2 * t * t : 1 - ((-2 * t + 2) ** 2) / 2);
+    let start = null;
+    list.scrollTop = 0;
+    function tick(now) {
+      if (start == null) start = now;
+      const span = distance();
+      const t = (now - start) % cycle;
+      let p = 0;
+      if (t < down) p = ease(t / down);
+      else if (t < down + hold) p = 1;
+      else if (t < down + hold + up) p = 1 - ease((t - down - hold) / up);
+      list.scrollTop = p * span;
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+
+  function center(el) {
+    const list = doc.getElementById("messages");
+    if (!el || !list.contains(el)) return;
+    const r = el.getBoundingClientRect();
+    const box = list.getBoundingClientRect();
+    list.scrollTop += r.top - box.top - (box.height - r.height) / 2;
+  }
+
+  tool.addEventListener("load", () => {
+    doc = tool.contentDocument;
+    // Nested same-origin frames would let the tool's scrollIntoView scroll the article page too.
+    tool.contentWindow.Element.prototype.scrollIntoView = function () {};
+    if (doc.documentElement.dataset.theme !== theme) press("#theme-btn");
+    // Match the page in chrome shots; focused cards stay transparent so the outer plate can lift.
+    if (!cardFrame) {
+      const pageBg = doc.createElement("style");
+      pageBg.textContent = `body { background: ${theme === "dark" ? "#0f0f0f" : "#f3f3f0"} !important; }`;
+      doc.head.append(pageBg);
+    } else {
+      const clear = doc.createElement("style");
+      clear.textContent = `html, body, .app, #workspace, #thread, #messages { background: ${page} !important; border: 0 !important; box-shadow: none !important; }
+        .card { border: 0 !important; outline: none !important; box-shadow: none !important; }`;
+      doc.head.append(clear);
+    }
+    setup();
+    focus = (shots[shot] || shots.context)();
+    center(focus);
+    frame();
+    if (shot === "channel") playChannelScroll();
+    stage.classList.add("is-ready");
+  });
+  window.addEventListener("resize", () => doc && frame());
+})();
+</script>
+</body>
+</html>

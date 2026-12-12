@@ -1,173 +1,80 @@
-/* Hanging sun / moon theme toggle */
+/* Appearance picker. Same frosted pill as the case study back button, pinned to the right. */
 
-.theme-hang {
+.theme-switch {
   position: fixed;
-  top: 0;
-  right: 30px;
-  z-index: 1000;
-  pointer-events: none;
-  transition: opacity 0.2s ease;
+  top: 16px;
+  right: 16px;
+  z-index: 40;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  height: 2.75rem;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(12px) saturate(1.4);
+  -webkit-backdrop-filter: blur(12px) saturate(1.4);
+  box-shadow: 0 6px 18px rgba(0, 12, 20, 0.08);
 }
 
-body.case-study-open .theme-hang {
-  opacity: 0;
-  pointer-events: none;
+@media (min-width: 1280px) {
+  .theme-switch {
+    top: 56px;
+    right: 40px;
+  }
 }
 
-.theme-hang-cord {
-  width: 2px;
-  height: 60px;
-  background: linear-gradient(to bottom, #666, #888);
-  margin: 0 auto;
-  transform-origin: top center;
-  animation: theme-hang-swing 3s ease-in-out infinite;
+html.dark .theme-switch {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.15);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
 }
 
-.theme-hang-btn {
-  display: block;
-  width: 80px;
-  height: 80px;
-  margin: -6px auto 0;
-  background: transparent;
-  border: none;
-  cursor: pointer;
-  padding: 0;
-  pointer-events: auto;
-  transform-origin: top center;
-  animation: theme-hang-swing 3s ease-in-out infinite;
-  transition: transform 0.15s ease;
-}
-
-.theme-hang-btn:hover {
-  transform: scale(1.06);
-}
-
-.theme-hang-btn:active {
-  transform: scale(0.94);
-}
-
-.theme-hang-btn:focus-visible {
-  outline: 2px solid color-mix(in srgb, var(--text-primary) 45%, transparent);
-  outline-offset: 4px;
-  border-radius: 50%;
-}
-
-.theme-hang-svg {
-  width: 100%;
+.theme-switch-option {
+  appearance: none;
   height: 100%;
-  overflow: visible;
-  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.18));
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  cursor: pointer;
+  transition: background var(--motion-duration-ui, 0.2s) ease, color var(--motion-duration-ui, 0.2s) ease;
 }
 
-.theme-hang-cap {
-  fill: #b8b8b8;
+.theme-switch-option:hover {
+  color: var(--text-primary);
 }
 
-.theme-hang-cap-top {
-  fill: #a0a0a0;
+.theme-switch-option[aria-pressed="true"] {
+  background: var(--card-bg);
+  color: var(--text-primary);
+  box-shadow: 0 1px 3px rgba(0, 12, 20, 0.12);
 }
 
-.theme-hang-sun,
-.theme-hang-moon {
-  transform-origin: 50px 48px;
-  transition:
-    opacity 0.35s var(--motion-ease, cubic-bezier(0.22, 1, 0.36, 1)),
-    transform 0.45s var(--motion-ease, cubic-bezier(0.22, 1, 0.36, 1));
+html.dark .theme-switch-option[aria-pressed="true"] {
+  background: rgba(255, 255, 255, 0.14);
+  box-shadow: none;
 }
 
-/* Default (light): sun */
-.theme-hang-sun {
-  opacity: 1;
-  transform: rotate(0deg) scale(1);
+.theme-switch-option:focus-visible {
+  outline: 2px solid var(--profile-blue);
+  outline-offset: 2px;
 }
 
-.theme-hang-moon {
-  opacity: 0;
-  transform: rotate(-25deg) scale(0.7);
-  pointer-events: none;
-}
-
-.theme-hang-sun-core {
-  fill: #ffcc33;
-}
-
-.theme-hang-sun-glow {
-  fill: #ffe566;
-  opacity: 0.45;
-}
-
-.theme-hang-sun-ray {
-  stroke: #ffb020;
-  stroke-width: 3.5;
-  stroke-linecap: round;
-}
-
-.theme-hang-moon-glow {
-  fill: #c9d4e8;
-  opacity: 0.35;
-}
-
-.theme-hang-moon-body {
-  fill: #e8eef8;
-}
-
-.theme-hang-moon-crater {
-  fill: #c5d0e0;
-  opacity: 0.55;
-}
-
-/* Dark mode → moon */
-html.dark .theme-hang-sun,
-html.dark-mode .theme-hang-sun,
-body.dark-mode .theme-hang-sun,
-body.dark .theme-hang-sun {
-  opacity: 0;
-  transform: rotate(25deg) scale(0.7);
-  pointer-events: none;
-}
-
-html.dark .theme-hang-moon,
-html.dark-mode .theme-hang-moon,
-body.dark-mode .theme-hang-moon,
-body.dark .theme-hang-moon {
-  opacity: 1;
-  transform: rotate(0deg) scale(1);
-  pointer-events: auto;
-}
-
-@keyframes theme-hang-swing {
-  0%,
-  100% {
-    transform: rotate(-2deg);
-  }
-  50% {
-    transform: rotate(2deg);
-  }
+body.cs-locked .theme-switch {
+  display: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .theme-hang-cord,
-  .theme-hang-btn {
-    animation: none;
-  }
-
-  .theme-hang-sun,
-  .theme-hang-moon {
-    transition: opacity 0.2s ease;
-  }
-}
-
-@media (max-width: 768px) {
-  .theme-hang {
-    right: 15px;
-  }
-
-  .theme-hang-btn {
-    width: 60px;
-    height: 60px;
-  }
-
-  .theme-hang-cord {
-    height: 40px;
+  .theme-switch-option {
+    transition: none;
   }
 }

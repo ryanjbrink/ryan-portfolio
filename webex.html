@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Webex cards - Ryan Brink</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Webex cards — designing clinical alerts that hold up in the noise." />
+  <link rel="icon" href="Images/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="Images/apple-touch-icon.png" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Ryan Brink" />
+  <meta property="og:title" content="Webex cards - Ryan Brink" />
+  <meta property="og:description" content="Webex cards — designing clinical alerts that hold up in the noise." />
+  <meta property="og:url" content="https://ryanjbrink.com/webex.html" />
+  <meta property="og:image" content="https://ryanjbrink.com/Images/og-image.jpg?v=2" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Webex cards - Ryan Brink" />
+  <meta name="twitter:description" content="Webex cards — designing clinical alerts that hold up in the noise." />
+  <meta name="twitter:image" content="https://ryanjbrink.com/Images/og-image.jpg?v=2" />
+  <script src="js/site-theme.js?v=2"></script>
+  <link rel="stylesheet" href="styles/reset.css" />
+  <link rel="stylesheet" href="styles/globals.css" />
+  <link rel="stylesheet" href="styles/case-study.css" />
+  <link rel="stylesheet" href="js/case-study-page.css?v=41" />
+  <link rel="stylesheet" href="styles/case-views.css?v=179" />
+  <link rel="stylesheet" href="styles/lightbulb.css?v=5" />
+</head>
+<body class="case-study-page webex-study cs-locked">
+  <article class="case-study" data-card-name="Webex cards" data-card-tag="scai alerts" data-shots="webex/shot.html?v=46" data-protected>
+    <a href="index.html" class="case-back" aria-label="Back to Home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+        <path d="M15 6l-6 6 6 6" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </a>
+
+    <header class="case-hero">
+      <div class="case-study-content case-hero-inner">
+        <h1 class="case-hero-title">Webex cards</h1>
+        <p class="case-hero-tagline">Designing clinical alerts that hold up in the noise.</p>
+      </div>
+    </header>
+
+    <main class="case-body">
+      <div class="case-study-content">
+        <section class="case-section" data-insert data-layout="single" data-mobile-summary="An alert can be perfectly clear on its own and still get lost in that stream.">
+          <h2>Overview</h2>
+          <p class="case-section-lede">Clinicians coordinating care for cardiogenic shock patients were being asked to act on alerts inside Webex, a channel that can receive dozens of alerts across multiple patients at once. An alert can be perfectly clear on its own and still get lost in that stream.</p>
+          <div class="case-section-more">
+            <div class="case-section-more-collapse">
+              <div class="case-section-more-inner">
+                <p>I led design for the alert experience and replaced static wireframe review with a working Webex simulation, so we could test the information hierarchy under realistic conditions with clinicians before building. The result is a four-question hierarchy for every alert, validated by clinical partners.</p>
+              </div>
+            </div>
+            <button type="button" class="case-section-more-toggle" aria-expanded="false">
+              <span class="case-section-more-label-more">Read full section</span>
+              <span class="case-section-more-label-less">Show less</span>
+            </button>
+          </div>
+        </section>
+
+        <section class="case-section" data-insert data-layout="cols" data-mobile-summary="Staff Product Designer across strategy and execution for the alert experience.">
+          <h2>Role and team</h2>
+          <p class="case-section-lede">Role: Staff Product Designer, responsible for design strategy and execution across the alert experience.</p>
+          <div class="case-section-more">
+            <div class="case-section-more-collapse">
+              <div class="case-section-more-inner">
+                <p>Sponsor: SVP of clinical innovation.</p>
+                <p>Group Operations partners (engineering and data): a senior software engineer, a division VP of data science, and other engineering and data partners.</p>
+                <p>Clinical partners: a medical assistant, a director of cardiovascular services, an ECMO coordinator, and other members of the cardiogenic shock care team.</p>
+              </div>
+            </div>
+            <button type="button" class="case-section-more-toggle" aria-expanded="false">
+              <span class="case-section-more-label-more">Read full section</span>
+              <span class="case-section-more-label-less">Show less</span>
+            </button>
+          </div>
+          <div class="case-point case-point--list">
+            <ol>
+              <li>Sponsor: SVP of clinical innovation</li>
+              <li>Group Operations partners in engineering and data</li>
+              <li>Clinical partners across the cardiogenic shock care team</li>
+            </ol>
+          </div>
+        </section>
+
+        <section class="case-section" data-shot="channel" data-live="webex/beat.html?v=9&amp;beat=channel" data-live-label="Alerts in a busy channel" data-mobile-summary="Design that works in isolation fails at volume.">
+          <h2>The problem</h2>
+          <p class="case-section-lede">Goal: Provide the right insights to support coordination of care for cardiogenic shock patients.</p>
+          <div class="case-section-more">
+            <div class="case-section-more-collapse">
+              <div class="case-section-more-inner">
+                <p>The challenge: Most alert design is judged one alert at a time. That is not how clinicians experience it. In practice, a Webex channel carries many alerts across many patients, interleaved with ongoing conversation, while people coordinate care in real time. Design that works in isolation fails at volume.</p>
+                <p>Why the stakes are high: Cardiogenic shock is time-sensitive. A missed or misread alert is not an annoyance; it can delay escalation.</p>
+                <p>Constraints. Alerts are delivered through Webex, so the design lives inside Adaptive Cards and the platform's layout and interaction limits. Button options are narrow: one call-to-action, one destructive, and one positive. Clinicians are context-switching across patients and cannot afford to decode a card. The pilot spans two sites with different workflows. Alerts must work for both new events and meaningful changes in a known patient's condition.</p>
+              </div>
+            </div>
+            <button type="button" class="case-section-more-toggle" aria-expanded="false">
+              <span class="case-section-more-label-more">Read full section</span>
+              <span class="case-section-more-label-less">Show less</span>
+            </button>
+          </div>
+          <p class="case-point">Design that works in isolation fails at volume.</p>
+        </section>
+
+        <section class="case-section" data-shot="compare" data-side="right" data-live="webex/beat.html?v=9&amp;beat=compare" data-live-label="A new alert beside a deterioration alert" data-mobile-summary="Wireframes showed one card at a time. The real question was volume.">
+          <h2>Why static wireframes weren't enough</h2>
+          <p class="case-section-lede">The first round of design review exposed a gap in the method, not the visuals. Wireframes showed one card at a time, and every card looked fine. The real question was whether a card could be found, parsed, and acted on among a dozen others.</p>
+          <div class="case-section-more">
+            <div class="case-section-more-collapse">
+              <div class="case-section-more-inner">
+                <p>So I built a Webex simulation that recreated the multi-patient channel experience, including volume, interleaving, and realistic patient scenarios. This turned design review into a working session where clinicians could react to the experience as it would actually feel.</p>
+                <p>I built the simulation by linking the Webex developer kit into Lovable, so cards rendered in a Webex-style channel that clinicians could react to directly. The kit is still very limited from a UI perspective, which shaped the card design.</p>
+                <p>The simulation let a reviewer select among multiple patients and trigger two alert types: a new-patient alert and a deterioration alert. That made it possible to compare the two and follow one patient's alert journey while other alerts kept arriving in the same channel.</p>
+                <p>Each of the 3 patients has 15 alert states (5 new-patient baselines and 10 forward deterioration transitions) and 10 terminal resolution outcomes. Interweaving them across patients produces hundreds of multi-step patient journeys.</p>
+              </div>
+            </div>
+            <button type="button" class="case-section-more-toggle" aria-expanded="false">
+              <span class="case-section-more-label-more">Read full section</span>
+              <span class="case-section-more-label-less">Show less</span>
+            </button>
+          </div>
+          <p class="case-point case-point--stat"><span>450</span> unique single-alert clinical scenarios, 150 per patient.</p>
+        </section>
+
+        <section class="case-section" data-shot="hierarchy" data-shot-frame="panel" data-shot-ratio="510 / 640" data-live="webex/beat.html?v=9&amp;beat=hierarchy" data-live-label="Deterioration card hierarchy" data-mobile-summary="Urgent, who, why, then history. In that order.">
+          <h2>What we learned: a hierarchy for clinical alerts</h2>
+          <p class="case-section-lede">Working through the simulation with our clinical partners, we validated four questions every alert has to answer, in priority order.</p>
+          <div class="case-point case-point--list">
+            <ol>
+              <li>How urgent?</li>
+              <li>Who is it for?</li>
+              <li>What's driving it?</li>
+              <li>What's the history?</li>
+            </ol>
+          </div>
+          <div class="case-section-more">
+            <div class="case-section-more-collapse">
+              <div class="case-section-more-inner">
+                <p>How urgent? Separate a new alert from critical deterioration, for example a patient moving from SCAI C to D. Urgency has to be visible before anything is read. Who is it for? Surface the patient, bed, and care team immediately so the right person recognizes it is theirs. What's driving it? Show the clinical factors behind the alert so the clinician can judge it without opening the chart. What's the history? Give trajectory and previous assessments in context, so a change reads as a change.</p>
+                <p>Two moments in the simulation changed the design most. Showing change, not just state: seeing new and deterioration alerts side by side made the distinction clear. A deterioration alert needed to show the move in SCAI stage, for example C to E, not only where the patient is now. Alert history: following one patient's alert journey without scrolling through the other alerts in the channel became a core requirement once we saw how crowded the channel got.</p>
+              </div>
+            </div>
+            <button type="button" class="case-section-more-toggle" aria-expanded="false">
+              <span class="case-section-more-label-more">Read full section</span>
+              <span class="case-section-more-label-less">Show less</span>
+            </button>
+          </div>
+        </section>
+
+        <section class="case-section" data-shot="decisions" data-side="right" data-shot-frame="panel" data-shot-ratio="468 / 540" data-live="webex/beat.html?v=9&amp;beat=decisions" data-live-label="Stage, change, off-ramp, and history" data-mobile-summary="Wording, re-alerts, an off-ramp, and history on the card.">
+          <h2>Design decisions</h2>
+          <p class="case-section-lede">Each alert carries two assessment questions. Their purpose is to show whether additional actions are being taken in response to the alert, so the wording and flow had to match that intent. Clinician feedback and the simulation shaped the design in four places.</p>
+          <div class="case-section-more">
+            <div class="case-section-more-collapse">
+              <div class="case-section-more-inner">
+                <p>1. Reword the assessment questions to match their intent. Question 1 changed from “cardiogenic shock confirmed” to “bedside assessment suggests CS or worsening CS.” The new wording captures both that a bedside assessment happened and what it found. Question 2 changed from “escalation criteria met” to “physician engaged.” The original could be read as starting mechanical circulatory support, which was not the intent. What we need to know is whether a physician is involved.</p>
+                <p>2. Treat a re-alert differently from a new alert. For a new patient, the bedside assessment may involve checking how many criteria on a structured checklist the patient meets. For a re-alert, the team may already have completed that assessment and confirmed CS with the provider, so the assessment should focus on whether the patient is deteriorating. On the card, a new alert shows only the current SCAI stage, a clear C, D, or E in the top right. A deterioration alert shows the change, for example C to E. The goal is instant recognition with no reading required, though the labels remain. This was one of the key moments of distinction from using the simulation.</p>
+                <p>3. Add an off-ramp when the alert can't be acknowledged and assessed. The team cannot always act on an alert as written. Clinicians named three cases: the contributing factors or SCAI score are incorrect, the clinical picture is not consistent with cardiogenic shock, or the patient is on goals of care or comfort care. An alert with no exit in those cases stays open and adds to the noise the design is trying to reduce. The off-ramp is a “Not applicable” action. The platform offers one call-to-action, one destructive, and one positive button. I used the call-to-action for the main action and the destructive button for the off-ramp, because a positive button could signal a false positive, and negative sentiment fits the feel of an exit.</p>
+                <p>4. Make a patient's alert history available on the card. In a busy channel, a patient's earlier alerts are buried among everyone else's. Alert history lets a clinician see that patient's alert journey without scrolling through the rest of the channel.</p>
+              </div>
+            </div>
+            <button type="button" class="case-section-more-toggle" aria-expanded="false">
+              <span class="case-section-more-label-more">Read full section</span>
+              <span class="case-section-more-label-less">Show less</span>
+            </button>
+          </div>
+          <p class="case-point">On the card, a new alert shows only the current SCAI stage, a clear C, D, or E in the top right.</p>
+          <p class="case-point">A deterioration alert shows the change, for example C to E.</p>
+        </section>
+
+        <section class="case-section" data-insert data-layout="cols" data-mobile-summary="Obvious was the goal. Feedback also surfaced the off-ramp and wording fixes.">
+          <h2>Validation</h2>
+          <p class="case-section-lede">Clinical partners reviewed the experience in the simulation before we committed to the Alpha Pilot. This let us validate the information hierarchy, not just the look of individual cards, before anything shipped.</p>
+          <div class="case-section-more">
+            <div class="case-section-more-collapse">
+              <div class="case-section-more-inner">
+                <p>Confirmation. Clinicians reacted to the hierarchy with “makes sense, seems pretty obvious” and “very intuitive.” For a hierarchy meant to work under pressure, obvious is the goal.</p>
+                <p>Correction. Feedback surfaced a missing off-ramp and two wording problems in the assessment questions, all described under Design decisions.</p>
+              </div>
+            </div>
+            <button type="button" class="case-section-more-toggle" aria-expanded="false">
+              <span class="case-section-more-label-more">Read full section</span>
+              <span class="case-section-more-label-less">Show less</span>
+            </button>
+          </div>
+          <div class="case-point case-session-quotes--feature">
+            <p class="case-session-quote">Makes sense, seems pretty obvious.</p>
+            <p class="case-session-quote">Very intuitive.</p>
+            <p class="case-session-attr">Clinicians, simulation review</p>
+          </div>
+        </section>
+
+        <section class="case-section" data-insert data-mobile-summary="Live in a two-site Alpha Pilot. The most useful thing I did was change the test, not the card.">
+          <h2>Impact</h2>
+          <div class="case-col-stack">
+            <p class="case-section-lede">The larger shift is in how we design for care coordination. We stopped treating alerts as individual artifacts and started designing for clarity across the whole coordination experience. The simulation is a reusable method for validating information hierarchy in other alert-driven workflows. The design is now live in a two-site Alpha Pilot, and care coordinators are responding to alerts.</p>
+          </div>
+          <div class="case-col-stack">
+            <h3 class="case-col-heading">Reflection</h3>
+            <p class="case-section-lede case-section-lede--surface">Nudging people at the right time, in the right way, and at the right volume is the actual design problem. The most useful thing I did was change the test, not the card: once the review environment matched the real one, the right hierarchy became obvious.</p>
+          </div>
+        </section>
+      </div>
+    </main>
+  </article>
+  <link rel="stylesheet" href="styles/webex-card.css?v=24" />
+  <script src="js/case-views.js?v=75" defer></script>
+  <script src="js/analytics-config.js"></script>
+  <script src="js/site-analytics.js"></script>
+  <script src="js/stats-gate.js"></script>
+</body>
+</html>

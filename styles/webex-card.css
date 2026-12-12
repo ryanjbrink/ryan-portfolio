@@ -1,0 +1,513 @@
+/* Adaptive card UI from the Webex simulation. Scoped so it does not restyle the site. */
+
+.wx {
+  --thread: #f5f5f5;
+  --card: #ffffff;
+  --card-2: #f2f2f2;
+  --text: #121212;
+  --text-2: #5e5e5e;
+  --text-3: #8a8a8a;
+  --line: rgba(0, 0, 0, 0.1);
+  --hover: rgba(0, 0, 0, 0.045);
+  --btn: #121212;
+  --btn-text: #ffffff;
+  --link: #3576c6;
+  --input: #ffffff;
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 13px;
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+}
+
+body.dark-mode .wx,
+html.dark .wx,
+html[data-theme="dark"] .wx {
+  --thread: #121212;
+  --card: #212121;
+  --card-2: #2a2a2a;
+  --text: #f4f4f4;
+  --text-2: #b7b7b7;
+  --text-3: #8d8d8d;
+  --line: rgba(255, 255, 255, 0.08);
+  --hover: rgba(255, 255, 255, 0.05);
+  --btn: #ffffff;
+  --btn-text: #141414;
+  --link: #00a0d1;
+  --input: #161616;
+}
+
+.wx-stage-page {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: var(--thread);
+}
+
+.wx-stage-page .wx {
+  height: 100%;
+  background: var(--thread);
+  overflow: hidden;
+}
+
+/*
+ * Panel beats: fill matches portfolio page (--bg / shot --page), not thread
+ * gray, so the embed never silhouettes as a plate around the card.
+ */
+html.wx-card-frame,
+html.wx-card-frame body.wx-stage-page,
+html.wx-card-frame .wx-stage-page .wx,
+html.wx-card-frame .wx-pad {
+  background: #0f0f0f;
+}
+
+html.wx-card-frame[data-theme="light"],
+html.wx-card-frame[data-theme="light"] body.wx-stage-page,
+html.wx-card-frame[data-theme="light"] .wx-stage-page .wx,
+html.wx-card-frame[data-theme="light"] .wx-pad {
+  background: #f3f3f0;
+}
+
+.wx-pad {
+  box-sizing: border-box;
+  height: 100%;
+  padding: 22px 20px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+}
+
+/* Focused beats: keep inset, don’t clip card chrome at the pad edge */
+html.wx-card-frame .wx-pad {
+  overflow: visible;
+  padding: 24px 22px;
+}
+
+.wx-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  height: 100%;
+  justify-content: center;
+}
+
+.wx .msg {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr);
+  gap: 10px;
+}
+
+.wx .avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+}
+
+.wx .msg-meta {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.wx .who { font-weight: 700; }
+.wx .when { color: var(--text-3); font-size: 12px; }
+
+.wx .bot-tag {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  background: var(--card-2);
+  color: var(--text-2);
+  border-radius: 4px;
+  padding: 1px 5px;
+}
+
+.wx .msg-text { font-size: 14.5px; line-height: 1.45; }
+
+.wx .card {
+  width: min(432px, 100%);
+  background: var(--card);
+  border: 0;
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: none;
+}
+
+.wx .banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px 11px;
+  position: relative;
+  color: #fff;
+}
+
+.wx .banner::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 3px;
+  background: var(--edge);
+}
+
+html[data-theme="light"] .wx .banner::before,
+body:not(.dark-mode) .cell--webex .wx .banner::before {
+  display: none;
+}
+
+.wx .banner-title {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.wx .banner-sub {
+  font-size: 12.5px;
+  margin-top: 2px;
+  opacity: 0.8;
+}
+
+.wx .banner-badges {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+}
+
+.wx .stage-pip {
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 12px;
+  color: #fff;
+}
+
+.wx .pip-C { background: #eca83c; }
+.wx .pip-D { background: #ec853c; }
+.wx .pip-E { background: #ec533c; }
+.wx .stage-arrow { font-size: 14px; opacity: 0.9; }
+
+.wx .stage-C { background: #c3892c; --edge: #c3892c; }
+.wx .stage-D { background: #c36b2c; --edge: #c36b2c; }
+.wx .stage-E { background: #c3402c; --edge: #c3402c; }
+
+body.dark-mode .wx .stage-C,
+html.dark .wx .stage-C,
+html[data-theme="dark"] .wx .stage-C { background: #5e451d; --edge: #f4c880; }
+
+body.dark-mode .wx .stage-D,
+html.dark .wx .stage-D,
+html[data-theme="dark"] .wx .stage-D { background: #5e381d; --edge: #f4b180; }
+
+body.dark-mode .wx .stage-E,
+html.dark .wx .stage-E,
+html[data-theme="dark"] .wx .stage-E { background: #5e251d; --edge: #f49080; }
+
+.wx .card-body { padding: 16px 16px 14px; }
+
+.wx .pname {
+  font-size: 22px;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.wx .punit {
+  color: var(--text-2);
+  margin-top: 3px;
+  font-size: 13px;
+}
+
+.wx .ident {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.wx .linkish {
+  background: none;
+  border: 0;
+  color: var(--link);
+  font-weight: 650;
+  padding: 0;
+  white-space: nowrap;
+  font: inherit;
+}
+
+.wx .kv {
+  display: grid;
+  grid-template-columns: 132px 1fr;
+  gap: 8px 12px;
+  margin: 14px 0 0;
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.wx .kv dt { color: var(--text-2); }
+.wx .kv dd { margin: 0; font-weight: 650; }
+
+.wx .kicker {
+  margin: 16px 0 8px;
+  padding-top: 12px;
+  border-top: 0;
+  font-size: 12px;
+  font-weight: 750;
+  letter-spacing: 0.08em;
+  color: var(--text-3);
+}
+
+.wx .factor {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 4px 0;
+  font-size: 15px;
+}
+
+.wx .factor .lbl { color: var(--text-2); min-width: 62px; }
+.wx .factor b { color: var(--link); font-weight: 750; }
+.wx .factor time { margin-left: auto; color: var(--text-3); font-size: 12.5px; }
+
+.wx .actions {
+  display: grid;
+  grid-template-columns: 134fr 256fr;
+  gap: 8px;
+  margin-top: 16px;
+  border: 0;
+  box-shadow: none;
+}
+
+.wx .btn {
+  box-sizing: border-box;
+  border-radius: 999px;
+  height: 35px;
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 1;
+  border: 1px solid #c4c4c4;
+  background: #fff;
+  color: #121212;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 0 12px;
+  font-family: inherit;
+  box-shadow: none;
+}
+
+body.dark-mode .wx .btn,
+html.dark .wx .btn,
+html[data-theme="dark"] .wx .btn {
+  border-color: var(--line);
+  background: transparent;
+  color: var(--text);
+}
+
+.wx .btn-primary {
+  background: #121212;
+  border-color: #121212;
+  color: #fff;
+}
+
+body.dark-mode .wx .btn-primary,
+html.dark .wx .btn-primary,
+html[data-theme="dark"] .wx .btn-primary {
+  background: var(--btn);
+  color: var(--btn-text);
+  border-color: transparent;
+}
+
+.wx .hint {
+  text-align: center;
+  color: var(--text-3);
+  font-size: 12.5px;
+  margin: 8px auto 0;
+  line-height: 1.4;
+}
+
+.wx .history-bar {
+  margin-top: 14px;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: 8px 0 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 0.06em;
+  color: var(--text-2);
+}
+
+.wx .q-title { font-weight: 750; font-size: 13px; margin: 2px 0 6px; }
+
+.wx .assess {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 18px;
+}
+
+.wx .choice {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  padding: 3px 0;
+}
+
+.wx .choice i {
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--text-3);
+  border-radius: 50%;
+  flex: none;
+  box-sizing: border-box;
+}
+
+.wx .form-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 12px;
+}
+
+.wx .form-actions .btn {
+  width: auto;
+  padding: 0 16px;
+  opacity: 0.42;
+}
+
+.wx .clip {
+  max-height: 92px;
+  overflow: hidden;
+}
+
+/* Homepage cell: the full alert, with a bottom fade so the caption stays readable. */
+.cell--webex .wx-home {
+  position: absolute;
+  inset: 0;
+  background: transparent;
+  pointer-events: none;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 6cqb 7cqi 0;
+}
+
+.cell--webex .wx-home .card {
+  width: min(100%, 460px);
+  max-height: none;
+  transform: scale(min(1, (100cqb - 16cqb) / 520px));
+  transform-origin: top center;
+  box-shadow: none;
+  transition: transform var(--motion-duration-hover) var(--motion-ease);
+}
+
+.case-study-visual.cell--webex:hover .wx-home .card {
+  transform: translateY(-8px) scale(min(1, (100cqb - 16cqb) / 520px));
+}
+
+.case-study-visual.cell--webex .project-caption {
+  z-index: 5;
+  padding-top: 22cqb;
+  background: linear-gradient(
+    to top,
+    var(--card-bg) 0%,
+    var(--card-bg) 18%,
+    color-mix(in srgb, var(--card-bg) 40%, transparent) 46%,
+    color-mix(in srgb, var(--card-bg) 0%, transparent) 78%
+  );
+}
+
+.case-study-visual.cell--webex:hover .project-caption {
+  background: linear-gradient(
+    to top,
+    var(--card-bg-hover) 0%,
+    var(--card-bg-hover) 18%,
+    color-mix(in srgb, var(--card-bg-hover) 40%, transparent) 46%,
+    color-mix(in srgb, var(--card-bg-hover) 0%, transparent) 78%
+  );
+}
+
+/*
+ * Focused alert cards: hug the composition. No outer plate — iframe chrome
+ * must not silhouette (no radius, no shadow, fill matches page --bg so any
+ * browser iframe layer blends away). Only the alert card paints a surface.
+ */
+body.webex-study .cs-show-shot--panel[data-shot="hierarchy"],
+body.webex-study .cs-show-shot--panel[data-shot="decisions"],
+body.webex-study .cs-show-shot--panel[data-shot="wording"] {
+  width: min(520px, 52%);
+  max-width: 520px;
+  margin-left: auto;
+  overflow: visible;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  outline: none;
+  filter: none;
+}
+
+body.webex-study .cs-show-section--right .cs-show-shot--panel[data-shot="decisions"],
+body.webex-study .cs-show-section--right .cs-show-shot--panel[data-shot="wording"] {
+  margin-left: 0;
+  margin-right: auto;
+}
+
+body.webex-study .cs-show-shot--panel[data-shot="hierarchy"] > .cs-read-live,
+body.webex-study .cs-show-shot--panel[data-shot="decisions"] > .cs-read-live,
+body.webex-study .cs-show-shot--panel[data-shot="wording"] > .cs-read-live {
+  border: 0 !important;
+  border-radius: 0 !important;
+  outline: none !important;
+  background: var(--bg) !important;
+  box-shadow: none !important;
+  filter: none !important;
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+}
+
+html.dark body.webex-study .cs-show-shot--panel[data-shot="hierarchy"] > .cs-read-live,
+html.dark body.webex-study .cs-show-shot--panel[data-shot="decisions"] > .cs-read-live,
+html.dark body.webex-study .cs-show-shot--panel[data-shot="wording"] > .cs-read-live {
+  background: var(--bg) !important;
+  box-shadow: none !important;
+}
+
+body.webex-study .cs-show-shot--panel[data-shot="hierarchy"]::after,
+body.webex-study .cs-show-shot--panel[data-shot="decisions"]::after,
+body.webex-study .cs-show-shot--panel[data-shot="wording"]::after,
+body.webex-study .cs-show-shot--panel[data-shot="hierarchy"]::before,
+body.webex-study .cs-show-shot--panel[data-shot="decisions"]::before,
+body.webex-study .cs-show-shot--panel[data-shot="wording"]::before {
+  content: none !important;
+  display: none !important;
+}
+
+@media (max-width: 900px) {
+  body.webex-study .cs-show-shot--panel[data-shot="hierarchy"],
+  body.webex-study .cs-show-shot--panel[data-shot="decisions"],
+  body.webex-study .cs-show-shot--panel[data-shot="wording"] {
+    width: 100%;
+    max-width: none;
+    margin-left: 0;
+    margin-right: 0;
+  }
+}

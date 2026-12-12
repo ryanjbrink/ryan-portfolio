@@ -1,0 +1,522 @@
+:root {
+  /* Light — Paper Global Default Light + Neutral/Primary aliases */
+  --ls-blue: #0070ba;
+  --ls-blue-deep: #03529b;
+  --ls-blue-dark: #0070ba;
+  --ls-blue-soft: #ecf2f9;
+  --ls-blue-banner: #ecf2f9;
+  --ls-blue-border: #7eb3d9;
+  --ls-green: #2e9e4f;
+  --ls-text: #363a41;
+  --ls-text-muted: #4b525f;
+  --ls-text-secondary: #525b6b;
+  --ls-line: #d5dde6;
+  --ls-bg: #e8eef4;
+  --ls-card: #ffffff;
+  --ls-disabled: #8a96a5;
+  --ls-cab: #363a41;
+  --ls-steel: #b3bdcb;
+  --ls-steel-dark: #525b6b;
+  /* Truck illustration — physical metal; keep distinct from UI steel remaps */
+  --ls-truck-cab: #363a41;
+  --ls-truck-steel: #b3bdcb;
+  --ls-truck-wheel: #525b6b;
+  --ls-truck-glass: #ffffff;
+  --ls-truck-accent: #b3bdcb;
+  --ls-danger: #d14343;
+  --ls-keypad: #d8dde3;
+  /* Dynamic Island / notch + home indicator — requires viewport-fit=cover */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  /* Content clearance above the home indicator */
+  --home-pad: calc(12px + var(--safe-bottom));
+  --font: "SF Pro Text", "SF Pro Display", -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+  color: var(--ls-text);
+  font-family: var(--font);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+/*
+ * Dark — Paper Global Dark Mode ramps (Neutral + Primary + Success)
+ * + Account dark mock (page ~#242529, accent #0EA7F2).
+ */
+html.dark {
+  --ls-blue: #0ea7f2;
+  --ls-blue-deep: #008cdb;
+  --ls-blue-dark: #0ea7f2;
+  --ls-blue-soft: #02315d;
+  --ls-blue-banner: #02315d;
+  --ls-blue-border: #0169b2;
+  --ls-green: #60af63;
+  --ls-text: #ebf2f8;
+  --ls-text-muted: #949eb4;
+  --ls-text-secondary: #b0baca;
+  --ls-line: #4c5260;
+  --ls-bg: #242529;
+  --ls-card: #2e3034;
+  --ls-disabled: #6a748a;
+  --ls-cab: #cdd4e0;
+  --ls-steel: #5e6679;
+  --ls-steel-dark: #949eb4;
+  /* Truck on dark cards: navy cab + steel accents for definition */
+  --ls-truck-cab: #023a6f;
+  --ls-truck-steel: #9aa6b6;
+  --ls-truck-wheel: #3a404c;
+  --ls-truck-glass: #2a3038;
+  --ls-truck-accent: #1e232b;
+  --ls-danger: #e86a6a;
+  --ls-keypad: #3a3d44;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  min-height: 100%;
+  height: 100%;
+  min-height: 100dvh;
+  height: 100dvh;
+  background: #121417;
+}
+
+html.dark,
+html.dark body,
+html.dark #root {
+  background: #050505;
+}
+
+/* Portfolio case-study embed: sit on the article page color */
+html.embed,
+html.embed body,
+html.embed #root {
+  background: transparent;
+}
+
+/*
+ * Bezel shadow is 0 24px 48px — keep ≥52px side / 40px top / 56px bottom
+ * padding inside the iframe so overflow:hidden doesn’t square-clip it.
+ */
+html.embed .phone-stage {
+  background: transparent;
+  padding: 40px 52px 56px;
+  overflow: hidden;
+  box-sizing: border-box;
+  container-type: size;
+}
+
+/*
+ * Case-study overlay: center the phone under the matching copy column.
+ * Intro copy is a 1fr / 1fr grid, so the right column’s center is at 75%.
+ * Keep the far-side shadow padding; only expand the near side to 50%.
+ */
+html.embed.align-right .phone-stage {
+  justify-content: center;
+  padding-left: max(52px, 50%);
+  padding-right: 52px;
+}
+
+html.embed.align-left .phone-stage {
+  justify-content: center;
+  padding-right: max(52px, 50%);
+  padding-left: 52px;
+}
+
+/* Keep the phone’s real proportions; only scale uniformly if the frame is short. */
+html.embed .phone-bezel {
+  transform: scale(min(1, (100cqh - 96px) / 852px));
+  transform-origin: center center;
+}
+
+/*
+ * Larger phone pinned to the top of the frame. fade-bottom soft-masks in
+ * shot.html; crop-bottom is a hard clip. Same shadow padding on the sides.
+ */
+html.embed.fade-bottom .phone-stage,
+html.embed.crop-bottom .phone-stage {
+  align-items: flex-start;
+  justify-content: center;
+  /* Keep ≥40px top / 52px sides so scaled bezel shadow isn’t square-clipped */
+  padding: 40px 56px 0;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+html.embed.fade-bottom .phone-bezel,
+html.embed.crop-bottom .phone-bezel {
+  transform: scale(min(2.55, (100cqw - 112px) / 393px));
+  transform-origin: top center;
+  /* Softer shadow — full desktop shadow scales past the fade padding */
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.08) inset,
+    0 10px 24px rgba(0, 0, 0, 0.28);
+}
+
+/*
+ * Soft Connection (Beyond the bridge): fill more of the split column —
+ * tighter side pad + higher width scale than default fade/crop-bottom.
+ */
+html.embed.fade-bottom.phone-fill .phone-stage,
+html.embed.crop-bottom.phone-fill .phone-stage {
+  padding: 28px 24px 0;
+}
+
+html.embed.fade-bottom.phone-fill .phone-bezel,
+html.embed.crop-bottom.phone-fill .phone-bezel {
+  transform: scale(min(2.55, (100cqw - 48px) / 393px));
+  transform-origin: top center;
+}
+
+/*
+ * Linear-style detail cells: phone sized to the frame width, pinned top,
+ * cropped by the short iframe. Tight padding so ~260–300px frames still read.
+ */
+html.embed.fade-sink .phone-stage {
+  align-items: flex-start;
+  justify-content: center;
+  /* Extra side pad so scaled bezel drop shadow isn’t square-clipped */
+  padding: 24px 36px 0;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+html.embed.fade-sink .phone-bezel {
+  /*
+   * 100cqw is the stage content box (already after side padding).
+   * Don’t subtract padding again — that shrunk quad phones ~30%.
+   * Outer drop shadow is on the unmasked figure (case-views) so masks
+   * and overflow:hidden can’t square-clip it.
+   */
+  transform: scale(min(1, 100cqw / 393px));
+  transform-origin: top center;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08) inset;
+}
+
+/*
+ * Date/time picker detail: pin to the bottom so the calendar sheet
+ * sits in the visible crop (sink would clip it).
+ */
+html.embed.fade-picker .phone-stage {
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0 32px 28px;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+html.embed.fade-picker .phone-bezel {
+  /* Same as sink: cqw is already the padded content width. */
+  transform: scale(min(1.15, 100cqw / 393px));
+  transform-origin: bottom center;
+  /* Outer drop shadow is on the unmasked figure (case-views). */
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08) inset;
+}
+
+/* Pin to the bottom — soft-mask at the top (swipe / legal ack). */
+html.embed.fade-top .phone-stage,
+html.embed.crop-top .phone-stage {
+  align-items: flex-end;
+  justify-content: center;
+  /* Bottom pad must clear the scaled bezel drop shadow */
+  padding: 0 56px 52px;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+html.embed.fade-top .phone-bezel,
+html.embed.crop-top .phone-bezel {
+  transform: scale(min(2.55, (100cqw - 112px) / 393px));
+  transform-origin: bottom center;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.08) inset,
+    0 10px 24px rgba(0, 0, 0, 0.28);
+}
+
+html.embed.panel-shot,
+html.embed.dual-shot,
+html.embed.card-shot,
+html.embed.panel-shot body,
+html.embed.dual-shot body,
+html.embed.card-shot body,
+html.embed.panel-shot #root,
+html.embed.dual-shot #root,
+html.embed.card-shot #root {
+  background: transparent;
+}
+
+.shot-stage {
+  width: 100%;
+  height: 100%;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+.shot-stage--panel {
+  /* Panel fills the iframe edge-to-edge; drop shadow is painted on the outer figure */
+  padding: 0;
+  background: transparent;
+  overflow: hidden;
+  box-sizing: border-box;
+  container-type: size;
+}
+
+/*
+ * TPM artboard matches the case-study shot (1320×720). Scale to the full frame —
+ * shadow lives outside the iframe in case-views so it never gets square-clipped.
+ */
+.shot-stage--panel .tpm-panel {
+  width: 1320px;
+  height: 720px;
+  flex-shrink: 0;
+  box-shadow: none;
+  transform: scale(min(100cqw / 1320px, 100cqh / 720px));
+  transform-origin: center center;
+}
+
+.shot-stage--dual {
+  padding: 0;
+  background: transparent;
+  overflow: hidden;
+  /* DualPhones reads 100cqw/cqh from this container for --dual-fit */
+  container-type: size;
+}
+
+.shot-stage--card {
+  padding: 0;
+  background: transparent;
+  /* Shadow on the card must paint outside the artboard edges */
+  overflow: visible;
+}
+
+html.embed .shot-stage--panel,
+html.embed .shot-stage--dual,
+html.embed .shot-stage--card {
+  min-height: 100%;
+  height: 100%;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  padding: 0;
+}
+
+/* Desktop: framed iPhone. Real phones (≤430px): full-bleed, no bezel. */
+.phone-stage {
+  min-height: 100%;
+  min-height: 100dvh;
+  height: 100%;
+  height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 16px;
+  background:
+    radial-gradient(120% 80% at 50% 0%, #2a3038 0%, #121417 55%);
+}
+
+.phone-bezel {
+  position: relative;
+  width: 393px;
+  height: 852px;
+  padding: 11px;
+  border-radius: 54px;
+  background: linear-gradient(160deg, #3a3d42 0%, #1a1c1f 40%, #0c0d0f 100%);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.08) inset,
+    0 24px 48px rgba(0, 0, 0, 0.45),
+    0 2px 0 rgba(255, 255, 255, 0.06);
+  flex-shrink: 0;
+}
+
+.phone-island {
+  position: absolute;
+  top: 22px;
+  left: 50%;
+  z-index: 30;
+  width: 120px;
+  height: 34px;
+  margin-left: -60px;
+  border-radius: 20px;
+  background: #0a0a0b;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.8);
+  pointer-events: none;
+}
+
+.phone-home {
+  position: absolute;
+  left: 50%;
+  bottom: 18px;
+  z-index: 30;
+  width: 128px;
+  height: 5px;
+  margin-left: -64px;
+  border-radius: 100px;
+  background: rgba(255, 255, 255, 0.35);
+  pointer-events: none;
+}
+
+.app-shell {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  max-width: none;
+  background: var(--ls-card);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  border-radius: 44px;
+  /* Simulated iPhone 15 Pro safe areas inside the bezel */
+  --safe-top: 59px;
+  --safe-bottom: 34px;
+  --safe-left: 0px;
+  --safe-right: 0px;
+  --home-pad: calc(12px + var(--safe-bottom));
+}
+
+/* Real phones only — portfolio embeds stay framed even when the iframe is narrow. */
+@media (max-width: 430px) {
+  html:not(.embed),
+  html:not(.embed) body,
+  html:not(.embed) #root {
+    background: var(--ls-bg);
+  }
+
+  html:not(.embed) .phone-stage {
+    padding: 0;
+    background: var(--ls-card);
+    display: block;
+  }
+
+  html:not(.embed) .phone-bezel {
+    width: 100%;
+    height: 100%;
+    min-height: 100dvh;
+    padding: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  html:not(.embed) .phone-island,
+  html:not(.embed) .phone-home {
+    display: none;
+  }
+
+  html:not(.embed) .app-shell {
+    border-radius: 0;
+    min-height: 100dvh;
+    /* Real device insets */
+    --safe-top: env(safe-area-inset-top, 0px);
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+    --safe-left: env(safe-area-inset-left, 0px);
+    --safe-right: env(safe-area-inset-right, 0px);
+    --home-pad: calc(12px + var(--safe-bottom));
+    padding-left: var(--safe-left);
+    padding-right: var(--safe-right);
+  }
+}
+
+.screen {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  animation: screen-in 220ms ease-out;
+}
+
+@keyframes screen-in {
+  from {
+    opacity: 0;
+    transform: translateX(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.nav-bar {
+  /*
+   * iOS small title: 44pt row under Dynamic Island / status bar.
+   * Background fills the safe area so content isn’t under the island.
+   */
+  flex-shrink: 0;
+  display: grid;
+  grid-template-columns: 44px 1fr 44px;
+  align-items: center;
+  min-height: calc(44px + var(--safe-top));
+  padding: var(--safe-top) 8px 0;
+  border-bottom: 1px solid var(--ls-line);
+  background: var(--ls-card);
+  position: relative;
+  z-index: 5;
+}
+
+.nav-bar h1 {
+  margin: 0;
+  text-align: center;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--ls-text);
+  letter-spacing: -0.01em;
+  line-height: 22px;
+}
+
+.nav-back {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  color: var(--ls-text);
+}
+
+.nav-back svg {
+  width: 22px;
+  height: 22px;
+}
+
+.primary-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 48px;
+  border-radius: 8px;
+  background: var(--ls-blue);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  transition: background 160ms ease, transform 120ms ease, opacity 160ms ease;
+}
+
+.primary-btn:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+.primary-btn:disabled,
+.primary-btn.is-disabled {
+  background: var(--ls-disabled);
+  cursor: not-allowed;
+}

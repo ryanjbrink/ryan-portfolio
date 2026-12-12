@@ -61,8 +61,44 @@
   document.addEventListener("visibilitychange", function () {
     if (document.visibilityState === "visible" && stored() == null) {
       syncFromStorage();
+      syncPicker();
     }
   });
+
+  function syncPicker() {
+    var dark = isDark();
+    document.querySelectorAll(".theme-switch-option").forEach(function (button) {
+      button.setAttribute("aria-pressed", (button.dataset.theme === "dark") === dark ? "true" : "false");
+    });
+  }
+
+  function mountPicker() {
+    if (!document.body || document.querySelector(".theme-switch")) {
+      syncPicker();
+      return;
+    }
+    var bar = document.createElement("div");
+    bar.className = "theme-switch";
+    bar.setAttribute("role", "group");
+    bar.setAttribute("aria-label", "Appearance");
+    [
+      ["light", "Light"],
+      ["dark", "Dark"],
+    ].forEach(function (pair) {
+      var button = document.createElement("button");
+      button.type = "button";
+      button.className = "theme-switch-option";
+      button.dataset.theme = pair[0];
+      button.textContent = pair[1];
+      button.addEventListener("click", function () {
+        set(pair[0] === "dark");
+        syncPicker();
+      });
+      bar.append(button);
+    });
+    document.body.append(bar);
+    syncPicker();
+  }
 
   window.SiteTheme = {
     KEY: KEY,
@@ -71,5 +107,7 @@
     set: set,
     syncFromStorage: syncFromStorage,
     prefersDarkBySun: prefersDarkBySun,
+    mountPicker: mountPicker,
+    syncPicker: syncPicker,
   };
 })();

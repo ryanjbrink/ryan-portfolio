@@ -561,7 +561,7 @@ body.dark-mode .home-hero-btn--secondary {
   position: relative;
   z-index: 2;
   background: var(--page-bg);
-  padding: clamp(8px, 2vh, 24px) var(--page-inline) clamp(64px, 10vh, 120px);
+  padding: clamp(8px, 2vh, 24px) var(--page-inline) clamp(48px, 8vh, 80px);
   scroll-margin-top: 24px;
 }
 
@@ -1445,13 +1445,16 @@ body.dark-mode a.cell:hover {
   background: rgba(255, 255, 255, 0.10);
 }
 
-/* ---------- Employee badge → about (prescription bottle) ---------- */
+/* ---------- Employee badge → about ---------- */
 
 .employee-badge-container {
-  position: fixed;
+  /* Former hang rest: clip (26px) + cord (60px); absolute in hero so it scrolls */
+  --badge-drop: 86px;
+  position: absolute;
   top: 0;
   left: var(--content-left);
-  z-index: 1000;
+  z-index: 8;
+  padding-top: var(--badge-drop);
   pointer-events: none;
   transition: opacity 0.2s ease;
   transform: scale(0.9);
@@ -1464,55 +1467,20 @@ body.rx-open .employee-badge-container {
   pointer-events: none;
 }
 
-.badge-clip {
-  display: block;
-  width: 34px;
-  height: 26px;
-  margin: 0 auto;
-}
-
-.badge-cord {
-  width: 2px;
-  height: 60px;
-  background: linear-gradient(to bottom, #666, #888);
-  margin: 0 auto;
-  transform-origin: top center;
-  animation: badge-cord-swing 3s ease-in-out infinite;
-}
-
 .employee-badge {
-  display: block;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   margin: 0;
   padding: 0;
-  border: none;
-  background: transparent;
-  cursor: pointer;
   pointer-events: auto;
-  transform-origin: top center;
-  animation: badge-swing 3s ease-in-out infinite;
-  transition: filter 0.2s ease;
-}
-
-.employee-badge:hover .badge-card,
-.employee-badge:focus-visible .badge-card {
-  box-shadow:
-    0 22px 48px rgba(0, 0, 0, 0.22),
-    0 8px 18px rgba(0, 0, 0, 0.1);
-}
-
-.employee-badge:focus-visible {
-  outline: none;
-}
-
-.employee-badge:focus-visible .badge-card {
-  outline: 2px solid color-mix(in srgb, var(--text-primary) 40%, transparent);
-  outline-offset: 4px;
 }
 
 .badge-card {
   width: 168px;
   height: 238px;
   background: #ffffff;
+  border: none;
   border-radius: 6px;
   box-shadow:
     0 18px 40px rgba(0, 0, 0, 0.18),
@@ -1522,22 +1490,45 @@ body.rx-open .employee-badge-container {
   flex-direction: column;
   gap: 8px;
   color: #4a5d23;
-  margin-top: 0;
+  margin: 0;
   position: relative;
   overflow: hidden;
+  cursor: pointer;
+  font: inherit;
+  text-align: inherit;
+  appearance: none;
+  -webkit-appearance: none;
+  transform: translateZ(0);
+  transition:
+    transform var(--motion-duration-hover) var(--motion-ease),
+    box-shadow var(--motion-duration-hover) var(--motion-ease);
 }
 
-.badge-card::before {
-  content: '';
-  position: absolute;
-  top: -10px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 26px;
-  height: 14px;
-  background: #ffffff;
-  border-radius: 2px;
-  box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.08);
+.badge-card:hover,
+.badge-card:focus-visible {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow:
+    0 26px 52px rgba(0, 0, 0, 0.22),
+    0 10px 22px rgba(0, 0, 0, 0.12);
+}
+
+.badge-card:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--text-primary) 40%, transparent);
+  outline-offset: 4px;
+}
+
+html.dark .badge-card {
+  background: #f4f4f1;
+  box-shadow:
+    0 18px 40px rgba(0, 0, 0, 0.45),
+    0 6px 14px rgba(0, 0, 0, 0.28);
+}
+
+html.dark .badge-card:hover,
+html.dark .badge-card:focus-visible {
+  box-shadow:
+    0 28px 56px rgba(0, 0, 0, 0.55),
+    0 12px 24px rgba(0, 0, 0, 0.34);
 }
 
 .badge-identity {
@@ -1559,7 +1550,8 @@ body.rx-open .employee-badge-container {
   font-size: 11px;
   font-weight: 500;
   line-height: 1.3;
-  color: var(--text-secondary);
+  /* HCA brand orange — same as --about-brand */
+  color: #f84d00;
   margin-top: 4px;
   letter-spacing: 0.01em;
 }
@@ -1587,28 +1579,6 @@ body.rx-open .employee-badge-container {
   object-fit: cover;
   object-position: center top;
   background: transparent;
-}
-
-.badge-decal {
-  position: absolute;
-  bottom: 10px;
-  left: 4px;
-  width: 74px;
-  height: auto;
-  z-index: 2;
-  pointer-events: none;
-  /* Tint toward brand orange #F84D00 */
-  filter: brightness(0) saturate(100%) invert(28%) sepia(98%) saturate(4000%) hue-rotate(2deg) brightness(1.05) contrast(1.12);
-}
-
-@keyframes badge-cord-swing {
-  0%, 100% { transform: rotate(-2deg); }
-  50%      { transform: rotate(2deg); }
-}
-
-@keyframes badge-swing {
-  0%, 100% { transform: rotate(-2deg); }
-  50%      { transform: rotate(2deg); }
 }
 
 /* ---------- About ----------
@@ -1986,11 +1956,272 @@ body.dark-mode .about-meta {
     --ford-exit-duration: 0.01ms;
   }
 
-  .badge-cord,
-  .employee-badge {
+  .badge-card:hover,
+  .badge-card:focus-visible {
+    transform: none;
+  }
+}
+
+/* ---------- Also worked with ---------- */
+
+.companies {
+  position: relative;
+  z-index: 2;
+  background: var(--page-bg);
+  padding: clamp(48px, 8vh, 80px) var(--page-inline);
+  scroll-margin-top: 24px;
+  /* Min matches home 16px gap rhythm; clamps up to 20px when roomy */
+  --companies-gap: clamp(16px, 1.2vw, 20px);
+}
+
+.companies-inner {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+}
+
+.companies-viewport {
+  width: 100%;
+  overflow: hidden;
+}
+
+/* Soft L/R dissolve into --page-bg whenever the strip clips (ticker / overflow) */
+.companies.is-ticker .companies-viewport,
+.companies.has-edge-fade .companies-viewport {
+  --companies-fade: clamp(28px, 5vw, 56px);
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    #000 var(--companies-fade),
+    #000 calc(100% - var(--companies-fade)),
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    #000 var(--companies-fade),
+    #000 calc(100% - var(--companies-fade)),
+    transparent 100%
+  );
+}
+
+.companies-track {
+  display: flex;
+  width: 100%;
+}
+
+.companies-list {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: var(--companies-gap);
+  row-gap: 0;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.companies-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 28px;
+  flex: 0 0 auto;
+}
+
+/* Shared optical height — width follows aspect ratio */
+.companies-logo {
+  display: block;
+  height: clamp(18px, 1.7vw, 24px);
+  width: auto;
+  max-width: none;
+  object-fit: contain;
+  flex: none;
+}
+
+/* White-fill SVGs: black in light mode, white in dark */
+.companies-logo--ink {
+  filter: brightness(0);
+}
+
+body.dark-mode .companies-logo--ink {
+  filter: none;
+}
+
+.companies-name {
+  font-family: var(--font-mono);
+  font-size: clamp(13px, 1.05vw, 15px);
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+/* Ticker: seamless loop via cloned list (JS). Padding-right = gap so -50% lands cleanly. */
+.companies.is-ticker .companies-track {
+  width: max-content;
+  animation: companies-marquee 42s linear infinite;
+}
+
+.companies.is-ticker .companies-list {
+  width: max-content;
+  justify-content: flex-start;
+  flex: none;
+  padding-inline-end: var(--companies-gap);
+}
+
+.companies.is-ticker:hover .companies-track {
+  animation-play-state: paused;
+}
+
+@keyframes companies-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+/* Reduced motion / measure: no continuous scroll */
+.companies.is-reduced .companies-track {
+  width: 100%;
+  animation: none;
+}
+
+.companies.is-reduced .companies-list {
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  row-gap: 16px;
+  width: 100%;
+  padding-inline-end: 0;
+}
+
+.companies.is-reduced .companies-list--clone {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .companies.is-ticker .companies-track {
     animation: none;
   }
+}
 
+/* ---------- Kind Words ---------- */
+
+.love-wall {
+  position: relative;
+  z-index: 2;
+  background: var(--page-bg);
+  padding: clamp(48px, 8vh, 80px) var(--page-inline) clamp(64px, 10vh, 120px);
+  scroll-margin-top: 24px;
+}
+
+.love-wall-inner {
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.love-wall-title {
+  margin: 0 0 40px;
+  text-align: left;
+  text-wrap: balance;
+  font-size: clamp(26px, 3.2vw, 32px);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.022em;
+  color: var(--text-primary);
+}
+
+.love-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+}
+
+.love-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  background: none;
+  color: inherit;
+  text-decoration: none;
+  box-shadow: none;
+}
+
+a.love-card:hover {
+  text-decoration: none;
+}
+
+.love-card blockquote,
+.love-card p {
+  font-family: var(--font-mono);
+  font-size: clamp(16px, 1.35vw, 18px);
+  font-weight: 400;
+  line-height: 1.45;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.love-card figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.love-card-name {
+  font-size: clamp(14px, 1.1vw, 16px);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.love-card-role {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: clamp(12px, 1vw, 14px);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--text-secondary);
+  text-align: right;
+}
+
+.love-card-logo {
+  display: block;
+  height: 18px;
+  width: auto;
+  max-width: 22px;
+  object-fit: contain;
+  flex: none;
+  /* Same ink treatment as .companies-logo--ink; invert in dark so colored PNGs (MSL) stay mono */
+  filter: brightness(0);
+}
+
+body.dark-mode .love-card-logo {
+  filter: brightness(0) invert(1);
+}
+
+.love-card-logo--ford {
+  height: 14px;
+  max-width: 40px;
+}
+
+.love-card-logo--msl {
+  height: 18px;
+  max-width: 22px;
 }
 
 /* ---------- Responsive fallback ---------- */
@@ -2014,12 +2245,10 @@ body.dark-mode .about-meta {
 
 @media (max-width: 768px) {
   .employee-badge-container {
+    /* Former hang rest: clip (26px) + shorter cord (40px) */
+    --badge-drop: 66px;
     transform: scale(0.78);
     transform-origin: top left;
-  }
-
-  .badge-cord {
-    height: 40px;
   }
 }
 

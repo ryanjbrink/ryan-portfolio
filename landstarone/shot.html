@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LandstarOne Hook and Drop</title>
+<!--
+  Framed shot of the LandstarOne recreation for the case study.
+  ?shot=list|type|new-hook|legal|review|drop|review-card|success|loads|tpm|errors|error-duplicate|pending-sync|calendar|smart-hook|smart-scan|connection
+  ?align=left|right
+  ?fade=bottom|top|sink|picker
+  ?crop=bottom|top
+  ?fill=1
+  ?theme=light|dark
+-->
+<style>
+  :root { --page: #f3f3f0; }
+  html.dark { --page: #0f0f0f; }
+  html, body {
+    margin: 0;
+    height: 100%;
+    overflow: hidden;
+    background: var(--page);
+  }
+  /* Bare card shots: no page plate behind the white card */
+  html.card-frame,
+  html.card-frame body,
+  html.sink-frame,
+  html.sink-frame body,
+  html.picker-frame,
+  html.picker-frame body {
+    background: transparent;
+  }
+  body {
+    position: relative;
+  }
+  iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    background: transparent;
+    opacity: 0;
+    transition: opacity 0.35s ease-out;
+  }
+  iframe.is-ready { opacity: 1; }
+  /* Soft crop at the bottom of the shot frame — sits above the app iframe. */
+  body.fade-bottom::after,
+  body.fade-top::after,
+  body.fade-sink::after,
+  body.fade-picker::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 32%;
+    z-index: 2;
+    pointer-events: none;
+  }
+  body.fade-bottom::after {
+    bottom: 0;
+    background: linear-gradient(
+      to bottom,
+      transparent 0%,
+      color-mix(in srgb, var(--page) 40%, transparent) 40%,
+      color-mix(in srgb, var(--page) 80%, transparent) 72%,
+      var(--page) 100%
+    );
+  }
+  /* Sink/picker fades are painted on the outer figure (case-views) to page bg.
+   * No mid-wash overlay here — that read as a dusty band over the crop. */
+  body.fade-sink::after,
+  body.fade-picker::after {
+    display: none;
+  }
+  body.fade-top::after {
+    top: 0;
+    background: linear-gradient(
+      to top,
+      transparent 0%,
+      color-mix(in srgb, var(--page) 40%, transparent) 40%,
+      color-mix(in srgb, var(--page) 80%, transparent) 72%,
+      var(--page) 100%
+    );
+  }
+  @media (prefers-reduced-motion: reduce) {
+    iframe { transition: none; }
+  }
+</style>
+</head>
+<body>
+<iframe id="app" title="LandstarOne Hook and Drop" tabindex="-1"></iframe>
+<script>
+(function () {
+  const params = new URLSearchParams(location.search);
+  const shot = params.get("shot") || "list";
+  const theme = params.get("theme") === "dark" ? "dark" : "light";
+  const align = ["left", "right"].includes(params.get("align")) ? params.get("align") : "";
+  const fade = ["bottom", "top", "sink", "picker"].includes(params.get("fade")) ? params.get("fade") : "";
+  const crop = ["bottom", "top"].includes(params.get("crop")) ? params.get("crop") : "";
+  document.documentElement.classList.toggle("dark", theme === "dark");
+  document.body.classList.toggle("fade-bottom", fade === "bottom");
+  document.body.classList.toggle("fade-top", fade === "top");
+  document.body.classList.toggle("fade-sink", fade === "sink");
+  document.body.classList.toggle("fade-picker", fade === "picker");
+  document.documentElement.classList.toggle("sink-frame", fade === "sink");
+  document.documentElement.classList.toggle("picker-frame", fade === "picker");
+  const cardFrame = shot === "drop" || shot === "review-card";
+  document.documentElement.classList.toggle("card-frame", cardFrame);
+
+  const frame = document.getElementById("app");
+  const url = new URL("dist/index.html", location.href);
+  /* Bust browser cache of dist/index.html after Vite rebuilds (hashed assets). */
+  url.searchParams.set("v", "92");
+  url.searchParams.set("shot", shot);
+  url.searchParams.set("embed", "1");
+  url.searchParams.set("theme", theme);
+  if (align) url.searchParams.set("align", align);
+  if (fade) url.searchParams.set("fade", fade);
+  if (crop) url.searchParams.set("crop", crop);
+  if (params.get("fill") === "1") url.searchParams.set("fill", "1");
+  frame.src = url.pathname + url.search;
+  frame.addEventListener("load", () => frame.classList.add("is-ready"), { once: true });
+
+  /* Nested app → portfolio parent: relay progress shots for the Final design simulator. */
+  window.addEventListener("message", (event) => {
+    const data = event.data;
+    if (!data || data.type !== "landstarone-shot" || typeof data.shot !== "string") return;
+    if (event.source !== frame.contentWindow) return;
+    try {
+      window.parent.postMessage(data, "*");
+    } catch (err) {
+      /* ignore */
+    }
+  });
+})();
+</script>
+</body>
+</html>

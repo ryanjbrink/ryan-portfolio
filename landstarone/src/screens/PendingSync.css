@@ -1,0 +1,45 @@
+.entry-card.is-pending-focus {
+  box-shadow:
+    0 0 0 1.5px color-mix(in srgb, var(--ls-blue) 35%, transparent),
+    0 1px 3px rgba(28, 43, 58, 0.08);
+}
+
+.pending-sync-inline {
+  margin: 2px 0 10px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--ls-blue-soft);
+  border: 1px solid color-mix(in srgb, var(--ls-blue) 22%, transparent);
+}
+
+.pending-sync-inline-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--ls-blue);
+}
+
+.pending-sync-inline-head > svg {
+  flex-shrink: 0;
+}
+
+.pending-sync-inline-title {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--ls-blue-deep);
+}
+
+.pending-sync-inline-body {
+  margin: 4px 0 0;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--ls-text-secondary);
+}
+
+.event-status.is-synced {
+  color: var(--ls-green);
+}

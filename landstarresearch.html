@@ -2,31 +2,33 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <title>LandstarOne - Ryan Brink</title>
+  <title>Trailer Hook - Ryan Brink</title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="LandstarOne case study — logistics research and product design by Ryan Brink." />
+  <meta name="description" content="Trailer Hook — enabling 11,000+ drivers to signal load readiness." />
   <link rel="icon" href="Images/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="Images/apple-touch-icon.png" />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="Ryan Brink" />
-  <meta property="og:title" content="LandstarOne - Ryan Brink" />
-  <meta property="og:description" content="LandstarOne case study — logistics research and product design by Ryan Brink." />
+  <meta property="og:title" content="Trailer Hook - Ryan Brink" />
+  <meta property="og:description" content="Trailer Hook — enabling 11,000+ drivers to signal load readiness." />
   <meta property="og:url" content="https://ryanjbrink.com/landstarresearch.html" />
   <meta property="og:image" content="https://ryanjbrink.com/Images/og-image.jpg?v=2" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="LandstarOne - Ryan Brink" />
-  <meta name="twitter:description" content="LandstarOne case study — logistics research and product design by Ryan Brink." />
+  <meta name="twitter:title" content="Trailer Hook - Ryan Brink" />
+  <meta name="twitter:description" content="Trailer Hook — enabling 11,000+ drivers to signal load readiness." />
   <meta name="twitter:image" content="https://ryanjbrink.com/Images/og-image.jpg?v=2" />
-  <script src="js/site-theme.js"></script>
+  <script src="js/site-theme.js?v=2"></script>
   <link rel="stylesheet" href="styles/reset.css" />
   <link rel="stylesheet" href="styles/globals.css" />
   <link rel="stylesheet" href="styles/case-study.css" />
   <link rel="stylesheet" href="js/case-study-page.css?v=41" />
+  <link rel="stylesheet" href="styles/case-views.css?v=179" />
+  <link rel="stylesheet" href="styles/lightbulb.css?v=5" />
 </head>
 <body class="case-study-page">
-  <article class="case-study" data-card-name="Landstar" data-card-tag="hook/drop">
+  <article class="case-study" data-card-name="Landstar" data-card-tag="hook/drop" data-shots="landstarone/shot.html?v=93">
     <a href="index.html" class="case-back" aria-label="Back to Home">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
         <path d="M15 6l-6 6 6 6" stroke-linecap="round" stroke-linejoin="round" />
@@ -44,43 +46,305 @@
         playsinline
       ></video>
       <div class="case-study-content case-hero-inner">
-        <h1 class="case-hero-title">LandstarOne</h1>
-        <p class="case-hero-tagline">Unblocking truck drivers to book new loads: a $28.6 million problem.</p>
+        <h1 class="case-hero-title">Trailer Hook</h1>
+        <p class="case-hero-tagline">Enabling 11,000+ drivers to signal load readiness.</p>
       </div>
     </header>
 
     <main class="case-body">
       <div class="case-study-content">
-        <section class="case-section" data-media="Images/LS1-1.svg" data-mobile-summary="A hidden dispatch gap locked drivers out of booking — a $28.6M problem.">
-          <h2>The Booking Blocker</h2>
-          <p>Every time a driver completes a delivery, their next paycheck depends on booking a new load. But a persistent, invisible bug was standing in their way: dispatchers routinely forgot to update the system after a shipment was finished, leaving the driver's truck flagged as "still attached" to a completed load.</p>
-          <p>To the app, the driver looked busy. To the driver, the booking screen was simply locked. There was no fix, no workaround, and no one to call who could solve it fast enough. Across Landstar's 11,000+ independent drivers, this single gap meant $18.6 million lost to BCOs and $10 million lost to Landstar in lost earnings and missed freight.</p>
+        <section class="case-section" data-insert data-layout="cols" data-mobile-summary="A stale trailer status locked the next load. Exposure: $28.6M.">
+          <h2>Overview</h2>
+          <p class="case-section-lede">When a trailer's status was out of date in Landstar's systems, drivers couldn't book their next load. Often an agent had left a trailer attached after a shipment finished.</p>
+          <div class="case-section-more">
+            <div class="case-section-more-collapse">
+              <div class="case-section-more-inner">
+                <p>I sized the exposure at $28.6M, found that the system meant to manage trailers couldn't fix it, and designed a way for drivers to report their own hook status from the cab while a longer-term beacon solution was explored.</p>
+                <p>We handed the work to another development team before we could measure its impact. It was built and released: first as Manual Hook (August 2025), then as SmartHook, the beacon-based system (April 2026).</p>
+              </div>
+            </div>
+            <button type="button" class="case-section-more-toggle" aria-expanded="false">
+              <span class="case-section-more-label-more">Read full section</span>
+              <span class="case-section-more-label-less">Show less</span>
+            </button>
+          </div>
+          <p class="case-point case-point--body case-point--quote">I designed a way for drivers to report their own hook status from the cab.</p>
+          <div class="case-point case-point--list">
+            <ol>
+              <li>Role: Lead designer on LandstarOne</li>
+              <li>Stakeholders: BCOs, agents, TPM, developers, legal</li>
+              <li>Outcome: Manual Hook, then SmartHook</li>
+            </ol>
+          </div>
         </section>
 
-        <section class="case-section" data-media="Images/LS1-2.png" data-mobile-summary="Field research in Ohio and Georgia — design from the cab, not the desk.">
-          <h2>Listening to the Driver</h2>
-          <p>We went to a trailer pool in Ohio to see how trailers were hooked and unhooked to gain the right user perspective for the design. We also conducted design validation and usability testing in Georgia.</p>
-          <blockquote>
-            <p>If I'm out of compliance I will have 2–3 trailers on there and I don't have them, and haven't had them for who knows how long. So, this will make it easy.</p>
-          </blockquote>
+        <section class="case-section" data-layout="split" data-shot="loads" data-shot-fade="bottom" data-live-label="Load Search with Book Now blocked" data-mobile-summary="Agents left trailers attached. Drivers couldn't book.">
+          <h2>The problem</h2>
+          <p class="case-section-lede">LandstarOne is a mobile app for 11,000+ truck drivers (business capacity owners, or BCOs) at the time. They rely on it for mission-critical work: booking loads, finding fuel, and staying current on safety and compliance.</p>
+          <div class="case-section-more">
+            <div class="case-section-more-collapse">
+              <div class="case-section-more-inner">
+                <p>The trouble started with trailers. Agents, who connect drivers with loads, often didn't update which tractor was attached to which trailer. A trailer left attached in the system after a shipment ended meant the driver couldn't book a new load through the app.</p>
+              </div>
+            </div>
+            <button type="button" class="case-section-more-toggle" aria-expanded="false">
+              <span class="case-section-more-label-more">Read full section</span>
+              <span class="case-section-more-label-less">Show less</span>
+            </button>
+          </div>
+          <p class="case-point">How might we help BCOs confidently manage trailer hooks to communicate when they're ready for the next load?</p>
+        </section>
+
+        <section class="case-section" data-shot="tpm" data-shot-frame="panel" data-shot-ratio="1320 / 720" data-side="right" data-live-label="TPM asset map" data-caption="Replica of Trailer Pool Management (TPM) asset map" data-mobile-summary="$2,600 × 11,000 BCOs = $28.6M. Conservative by design.">
+          <h2>A $28.6M exposure</h2>
+          <p class="case-section-lede case-section-lede--nowrap">$2,600 average load revenue × 11,000 BCOs&nbsp;=&nbsp;$28.6M.</p>
+          <p class="case-point case-point--stat"><span>$28.6M</span> $2,600 average load revenue × 11,000 BCOs.</p>
+          <div class="case-section-more">
+            <div class="case-section-more-collapse">
+              <div class="case-section-more-inner">
+                <p>That splits 65% to BCOs (about $18.6M) and 35% to Landstar (about $10M). It assumes each driver missed a single load because their trailer status was wrong.</p>
+                <p>That assumption is conservative. Landstar's public FY2025 figures show roughly 798,000 BCO loads on about 8,500 trucks, or around 92 loads per truck per year. If even 1 to 2% of loads hit a stale status, a typical driver would run into it within about 6 to 13 months.</p>
+              </div>
+            </div>
+            <button type="button" class="case-section-more-toggle" aria-expanded="false">
+              <span class="case-section-more-label-more">Read full section</span>
+              <span class="case-section-more-label-less">Show less</span>
+            </button>
+          </div>
+        </section>
+
+        <section class="case-section" data-insert data-layout="single" data-mobile-summary="The driver always knew. The system gave them no way to say it.">
+          <h2>The reframe: who knows the truth?</h2>
+          <p class="case-section-lede case-section-lede--surface">That left three options. The one person who always knows whether a trailer is hooked — the driver — had no way to say so.</p>
+          <div class="case-section-more">
+            <div class="case-section-more-collapse">
+              <div class="case-section-more-inner">
+                <p>I asked why the TPM system couldn’t handle the fix. It couldn’t infer hook status on its own, and it relied on third-party agents to update statuses, which weren’t happening promptly or accurately enough. That left three options. The one person who always knows whether a trailer is hooked — the driver — had no way to say so.</p>
+              </div>
+            </div>
+            <button type="button" class="case-section-more-toggle" aria-expanded="false">
+              <span class="case-section-more-label-more">Read full section</span>
+              <span class="case-section-more-label-less">Show less</span>
+            </button>
+          </div>
+          <div class="case-path-cards">
+            <ol>
+              <li class="case-path-card case-path-card--rejected">
+                <span class="case-path-card-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="M15 9l-6 6M9 9l6 6" />
+                  </svg>
+                </span>
+                <p class="case-path-card-title">Fix the TPM system</p>
+                <p class="case-path-card-desc">It couldn't infer hook status.</p>
+              </li>
+              <li class="case-path-card case-path-card--future">
+                <span class="case-path-card-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="M12 7.5v5l3.25 2" />
+                  </svg>
+                </span>
+                <p class="case-path-card-title">Beacons</p>
+                <p class="case-path-card-desc">The right long-term answer: accurate, and fewer steps for drivers.</p>
+              </li>
+              <li class="case-path-card case-path-card--chosen">
+                <span class="case-path-card-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="M8.5 12.2l2.3 2.3 4.7-5" />
+                  </svg>
+                </span>
+                <p class="case-path-card-title">Driver self-report</p>
+                <p class="case-path-card-desc">The fastest way to get real-world visibility into the system.</p>
+              </li>
+            </ol>
+          </div>
+        </section>
+
+        <section class="case-section" data-mobile-summary="Ohio overturned the scan hypothesis. Drivers wanted to type.">
+          <h2>Field research: drivers wanted to type, not scan</h2>
+          <p>I visited a trailer pool in Ohio to see how BCOs hook and unhook. The feature concept was right, but my hypothesis about how it should work was wrong.</p>
+          <div class="case-photo-cards">
+            <article class="case-photo-card">
+              <div class="case-photo-card-media">
+                <img src="Images/ls1-field-yard.png" alt="Inspecting a Landstar tractor-trailer hookup in the yard" loading="lazy" decoding="async" />
+                <img class="case-photo-card-inset" src="Images/ls1-field-gloves.webp" alt="BCO holding work gloves beside a Landstar tractor" loading="lazy" decoding="async" />
+              </div>
+              <h3>Type instead of scan</h3>
+              <p>Drivers wore gloves against dirt and grease and had low confidence a scan would work in the yard.</p>
+            </article>
+            <article class="case-photo-card">
+              <img src="Images/ls1-field-mirror.png" alt="Trailer number visible in the truck’s side mirror" loading="lazy" decoding="async" />
+              <h3>Read it from the seat</h3>
+              <p>Once hooked, the trailer number was readable in the side mirror, so drivers could type it without climbing back out.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="case-section" data-layout="decisions" data-mobile-summary="Friction on purpose. Auto-drop. Ownership-aware legal language.">
+          <h2>Three decisions</h2>
+          <div class="case-decision" data-shot="review" data-focus="swipe" data-live-label="Swipe up to confirm">
+            <p>1. Friction, on purpose. I studied how other apps prevent accidental or unwanted actions, because a mistaken hook recreates the data problem we were fixing. The result: drivers swipe up against slight resistance, there's a pause and a haptic tap at the midpoint where tractor and trailer visually connect, and the card then animates up to a success screen.</p>
+            <p class="case-decision-gain">Gained: fewer accidental or wrong hooks.</p>
+            <div class="case-section-more">
+              <div class="case-section-more-collapse">
+                <div class="case-section-more-inner">
+                  <p class="case-decision-cost">Cost: more effort in the cab. I considered two alternatives. A standard button is faster but easier to trigger by accident. A tap with an undo toast is also quick, but I rejected it because a toast is easy to miss, and undoing a wrong hook depends on the driver reacting in time.</p>
+                </div>
+              </div>
+              <button type="button" class="case-section-more-toggle" aria-expanded="false">
+                <span class="case-section-more-label-more">More</span>
+                <span class="case-section-more-label-less">Show less</span>
+              </button>
+            </div>
+          </div>
+          <div class="case-decision" data-shot="drop" data-focus="drop" data-live-label="Auto-drop previous trailer">
+            <p>2. Auto-drop the previous trailer. Testing uncovered a redundancy: drivers had to manually unhook before hooking a new trailer. Now hooking a new trailer automatically drops the previous one, removing a step and a chance for human error.</p>
+            <p class="case-decision-gain">Hooking a new trailer automatically drops the previous one.</p>
+            <div class="case-section-more">
+              <div class="case-section-more-collapse">
+                <div class="case-section-more-inner">
+                  <p class="case-decision-cost">Cost: a wrong new hook could drop a correct trailer from the record. I mitigated it by showing clearly which trailer would drop, so drivers understood what would happen before they confirmed.</p>
+                </div>
+              </div>
+              <button type="button" class="case-section-more-toggle" aria-expanded="false">
+                <span class="case-section-more-label-more">More</span>
+                <span class="case-section-more-label-less">Show less</span>
+              </button>
+            </div>
+          </div>
+          <div class="case-decision" data-shot="legal" data-focus="legal" data-live-label="Trailer owner picker">
+            <p>3. Ownership-aware legal language. Landstar needed drivers to acknowledge whether a trailer was Landstar-owned or third-party, which matters for liability. The trailer number identifies ownership, so the app shows the right disclaimer dynamically. The language came from Landstar's lawyers.</p>
+          </div>
+        </section>
+
+        <section class="case-section" data-mobile-summary="Atlanta with three BCOs. Compliance risk, not just booking.">
+          <h2>Validation</h2>
+          <p>I took the concept to Atlanta and simulated the experience with Figma Mirror alongside three BCOs. It surfaced pain points, strengthened my empathy for drivers, and uncovered the redundancy that led to the auto-drop decision.</p>
+          <div class="case-photo-cards">
+            <article class="case-photo-card">
+              <img src="Images/ls1-usability-participant.png" alt="BCO during an Atlanta usability session" loading="lazy" decoding="async" />
+              <h3>Compliance risk, not just booking</h3>
+              <p>Stale trailer records put drivers at risk on compliance, not only blocked loads.</p>
+            </article>
+            <article class="case-photo-card">
+              <img src="Images/ls1-usability-session.png" alt="Two BCOs after a LandstarOne usability session" loading="lazy" decoding="async" />
+              <h3>Auto-drop from the session</h3>
+              <p>Testing uncovered a redundant unhook step — hooking a new trailer now drops the previous one.</p>
+            </article>
+          </div>
+          <p class="case-session-quote">“If I'm out of compliance I will have 2–3 trailers on there and I don't have them, and haven't had them for who knows how long. So, this will make it easy.”</p>
+        </section>
+
+        <section class="case-section" data-layout="quad" data-mobile-summary="Edge cases, pending sync, logging on the driver's terms, and a shortened trailer graphic.">
+          <h2>Details that mattered</h2>
+          <article class="case-detail" data-shot="error-duplicate" data-shot-fade="sink" data-live-label="Same trailer blocked">
+            <h3>Block the same trailer twice</h3>
+            <p>With developers, we blocked hooking the same trailer twice so a redundant entry never becomes the record.</p>
+          </article>
+          <article class="case-detail" data-shot="pending-sync" data-shot-fade="sink" data-live-label="Pending sync">
+            <h3>Pending sync, not lost</h3>
+            <p>A failed network sync stays saved on the device with a clear waiting-to-sync state, so yard connectivity doesn't erase the driver's work.</p>
+          </article>
+          <article class="case-detail" data-shot="calendar" data-shot-fade="picker" data-live-label="Date and time picker">
+            <h3>Log on their terms</h3>
+            <p>Most drivers hook and log immediately, but a date and time field lets them log when it happened — and future times are blocked in the picker.</p>
+          </article>
+          <article class="case-detail" data-shot="review" data-shot-fade="sink" data-diagram="trailer-length" data-live-label="Shortened trailer graphic">
+            <h3>A shortened trailer</h3>
+            <p>The tractor-and-trailer graphic clarifies the action. Shown to scale it wouldn't fit, so I shortened it to keep the story clear.</p>
+          </article>
         </section>
 
         <section
           class="case-section"
-          data-media="Images/landstar-hero.mp4?v=1"
-          data-media-kind="video"
-          data-media-poster="Images/landstar-hero-poster.jpg?v=1"
-          data-mobile-summary="Type the trailer number, swipe to confirm, haptic tap — next load unlocked."
+          data-layout="simulate"
+          data-shot="list"
+          data-shot-ratio="4 / 5"
+          data-live-label="Manual Hook flow"
+          data-mobile-summary="Type the number, swipe to confirm, haptic tap — hooked."
         >
-          <h2>Back on the Road</h2>
-          <p>Trailer Hook gives drivers a dead-simple way to log their own trailer connection — right from the cab, gloves on, side mirror in view. After hooking a new trailer, the driver opens LandstarOne, types the trailer number (no scanning required), swipes to confirm, and feels a haptic tap the moment the tractor and trailer connect on screen.</p>
-          <p>The system automatically drops the previous trailer, eliminating a redundant step. Landstar-owned and third-party trailers are identified instantly, with the right legal notice shown automatically. The driver is marked available. The next load is one tap away.</p>
+          <h2>Final design</h2>
+          <p class="case-sim-lede">Step through Manual Hook, or tap the phone and drive it yourself. This is the happy path — edge cases and the unhook flow may not show&nbsp;up&nbsp;here.</p>
+          <ol class="case-sim-steps">
+            <li data-shot="list" data-cue="Start on Hook &amp; Drop. Tap New Hook when you’re ready to log a trailer.">Hook &amp; Drop</li>
+            <li data-shot="type" data-cue="Type the trailer number from the seat — gloves on, no scan needed.">Enter number</li>
+            <li data-shot="legal" data-cue="The number drives ownership language from Landstar’s lawyers.">Acknowledge</li>
+            <li data-shot="review" data-cue="Swipe up against slight resistance. The card shows which trailer auto-drops.">Swipe to confirm</li>
+            <li data-shot="success" data-cue="Haptic tap at the midpoint — hooked and ready for the next load.">Hooked</li>
+          </ol>
+        </section>
+
+        <section class="case-section" data-layout="split" data-tone="soft" data-shot="smart-hook" data-shot-fade="bottom" data-live-label="SmartHook connection" data-mobile-summary="SmartHook is the end state. Manual Hook still covers failure and privacy.">
+          <h2>Beyond the bridge: SmartHook</h2>
+          <p class="case-section-lede">The beacon discovery became SmartHook, Landstar's GPS and Bluetooth tracking inside LandstarOne.</p>
+          <div class="case-section-more">
+            <div class="case-section-more-collapse">
+              <div class="case-section-more-inner">
+                <p>Automation doesn't replace the manual path. Signals fail, and not every BCO wants to be tracked; some turn that functionality off. Manual Hook keeps the record accurate when automation doesn't work, and gives drivers control when they want privacy.</p>
+              </div>
+            </div>
+            <button type="button" class="case-section-more-toggle" aria-expanded="false">
+              <span class="case-section-more-label-more">Read full section</span>
+              <span class="case-section-more-label-less">Show less</span>
+            </button>
+          </div>
+        </section>
+
+        <section class="case-section" data-insert data-mobile-summary="2024 design. August 2025 Manual Hook. April 2026 SmartHook. Bridge for the end state.">
+          <h2>Outcome</h2>
+          <div class="case-col-stack">
+            <p class="case-section-lede">We turned the work over to another development team before we could see its impact. It did get developed, and the work came to fruition:</p>
+            <div class="case-section-more">
+              <div class="case-section-more-collapse">
+                <div class="case-section-more-inner">
+                  <p>Landstar's release notes for Manual Hook cite more accurate identification of which trailer a BCO is pulling, fewer calls and emails about trailer updates, greater visibility of trailer equipment across systems, and better trailer utilization. Those are Landstar's stated benefits, not results I measured.</p>
+                </div>
+              </div>
+              <button type="button" class="case-section-more-toggle" aria-expanded="false">
+                <span class="case-section-more-label-more">Read full section</span>
+                <span class="case-section-more-label-less">Show less</span>
+              </button>
+            </div>
+          </div>
+          <div class="case-col-stack">
+            <h3 class="case-col-heading">Reflection</h3>
+            <p class="case-section-lede">Design the bridge for the end state.</p>
+            <div class="case-section-more">
+              <div class="case-section-more-collapse">
+                <div class="case-section-more-inner">
+                  <p>Manual Hook was built to hand off to beacons, and it kept two jobs automation can't do: accuracy when signals fail, and driver control. Define success before the handoff. I wouldn't hand off without a named metric and an owner for measuring it. Go to the field before locking the interaction. The trailer pool visit overturned my scan assumption before it became a design.</p>
+                </div>
+              </div>
+              <button type="button" class="case-section-more-toggle" aria-expanded="false">
+                <span class="case-section-more-label-more">Read full section</span>
+                <span class="case-section-more-label-less">Show less</span>
+              </button>
+            </div>
+          </div>
+          <div class="case-timeline">
+            <ol>
+              <li>
+                <p class="case-timeline-title">Field research, Atlanta testing, beacon discovery, and design.</p>
+                <p class="case-timeline-date">2024</p>
+              </li>
+              <li>
+                <p class="case-timeline-title">Manual Hook ships in LandstarOne 4.5.0.</p>
+                <p class="case-timeline-date">August 2025</p>
+              </li>
+              <li>
+                <p class="case-timeline-title">SmartHook ships in LandstarOne 6.0.0.</p>
+                <p class="case-timeline-date">April 2026</p>
+              </li>
+            </ol>
+          </div>
         </section>
       </div>
     </main>
   </article>
-  <div id="case-study-root"></div>
-  <script src="js/case-study-page.js?v=41" defer></script>
+  <script src="js/case-views.js?v=75" defer></script>
   <script src="js/analytics-config.js"></script>
   <script src="js/site-analytics.js"></script>
   <script src="js/stats-gate.js"></script>

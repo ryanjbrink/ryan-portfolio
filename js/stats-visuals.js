@@ -50,6 +50,11 @@ window.RB_STATS_VISUALS = {
       image: "Images/home-cards/solaire.jpg",
       tint: "#6a9e8f", /* clinical teal */
     },
+    "/webex.html": {
+      label: "Webex cards",
+      image: "Images/webex-adaptive.png?v=4",
+      tint: "#c23b2e", /* deterioration alert */
+    },
   },
 
   /** Inline brand marks — monochrome so they fit home glass UI */
